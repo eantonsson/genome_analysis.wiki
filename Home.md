@@ -8,7 +8,7 @@ The aim with this project is to do a draft assembly of the Durian (Durio zibethi
 ### Analyses 
 The different analyses that will be used is presented in figure 1 below. The figure also describes in what order each analysis will be done and what input each stage will need and what output it will generate. The analysis and the software is presented in the purple ovals and the data in the grey boxes. 
 
-[[https://github.com/eantonsson/genome_analysis/blob/master/images/diagram_workflow.png]]
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/workflow_diagram_modified.png]]
 
 The most time consuming softwares will probably be Canu and Maker2. Since the genome assembly using Canu will be one of the first things I do I think it will be important to have plenty of time to make sure I have time to redo it and to try it with different settings if I want to. 
 
@@ -27,4 +27,6 @@ Most of the data that will be handled is fasta and fastq which are file formats 
 ### Organize data
 Organizing the data will be crucial in this project. I will always have informative names on files and directories, I will also try to start the names with numbers when necessary. 
 
-There will be three directories in my repository on GitHub. Data, analyses and code. The data directory will contain metadata in an excel sheet and the raw data, these will be kept in two different folders. The analyses directory will contain one folder for every analysis where all the output from that analysis will be saved. The code directory will contain all the codes I use. 
+There will be three directories in my home folder in UPPMAX. Data, analyses and code. The data directory will contain metadata in an excel sheet and the raw data, these will be kept in two different folders. The analyses directory will contain one folder for every analysis where all the output from that analysis will be saved. The code directory will contain all the codes I use. There will be soft links to my raw data. 
+
+In Github I will try to organize in a similar way but I will not upload raw data and not all the data from my analysis, just relevant results. The scripts and the metadata will be uploaded though. 
