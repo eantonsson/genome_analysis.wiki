@@ -1,0 +1,1 @@
+**15th of april** - The Canu run has finished and so has the FastQC run. 
