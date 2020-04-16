@@ -1,1 +1,1 @@
-**15th of april** - The Canu run has finished and so has the FastQC run. 
+**15th of april** - The Canu run has finished and so has the FastQC run. I started the BWA run using the Illumina reads and the output from Canu. I used the fasta file containing the contigs from the Canu output as referens and the 1P and 2P Illumina reads. I have also tried to open the result from the FastQC run. I tried to open it through the terminal but I will try do download it first. 
