@@ -2,4 +2,4 @@
 
 **16th of april** - I downloaded the html result files to my local computer and opened them. The results lokked good I think. They are here in Github as well. 
 
-**17th of april** - I converted the output from BWA from a sam file to a bam file using samtools. I also sorted and indexed the bam file with samtools because the Pilon documentation said so. 
+**17th of april** - I converted the output from BWA from a sam file to a bam file using samtools. I also sorted and indexed the bam file with samtools because the Pilon documentation said so. Started the pilon run. 
