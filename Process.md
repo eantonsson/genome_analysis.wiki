@@ -4,3 +4,5 @@
 
 **17th of april** - I converted the output from BWA from a sam file to a bam file using samtools. I also sorted and indexed the bam file with samtools because the Pilon documentation said so. Started the pilon run. 
 I was wondering what all the different transcriptome files were so I read about them in NCBI and realized they are different part of the plant and also some RNA from Durio zibethinus Monthong. The untrimmed one is RNA-seq of Durio zibethinus Musang King: aril 1. 
+
+**22 of april** - The output from 2_FastQC Illumina seems to look good. Today I will try to run Mmmerplot to look at my results from the assembly. 
