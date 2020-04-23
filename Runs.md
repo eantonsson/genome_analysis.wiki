@@ -8,6 +8,10 @@ Output: Contigs and unitigs in different formats.
 Input: Raw Illumina data. 
 Output: Report in html format. 
 
+**Questions**
+- A fastq file starts with @ and is followed by a sequence identifier. The next line contains the raw sequence. The third line starts with a '+' and is (optionally) followed by the same sequence identifier. The fourth line contains one character for each letter in the sequence and encodes the quality values. 
+- 
+
 **3_BWA**
 Input: Contigs as fasta file from the Canu run + raw Illumina data 1P and 2P. 
 Output: A sam file with mapped short reads. 
