@@ -20,6 +20,16 @@ Output: A sam file with mapped short reads.
 Input: Contigs fasta file from the Canu run + sorted and indexed bam file from BWA
 Output: Fixed assembly
 
-## 5_Quast
+## 5_Quast_DNA
 Input: Referense genome of scaffold + output contigs fasta file from Canu. 
 Output: 
+
+## 6_Quast_Pilon
+
+## 7_Trimmomatic
+
+## 8_fastQC_rna
+
+## 9_fastQC_untrimmed
+
+## 10_star
