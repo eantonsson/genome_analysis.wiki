@@ -1,10 +1,12 @@
 I have chosen to work with scaffold 6. 
 
 ## 1_Canu
+DNA assembly. Canu is specialized on PacBio reads. Canu does correction, trimming and assembly. In the assembly phase Canu orders the reads into contigs, generate consensus sequences and graphs of alternate paths. 
 Input: Raw PacBio data. 
-Output: Contigs and unitigs in different formats.  
+Output: Contigs and unitigs in different formats.  It is mainly the contigs I will use. 
 
 ## 2_FastQC Illumina
+FastQC does quality controls check. This step is important for becoming aware of problems that might need to be considered in the next steps of the analysis. 
 Input: Raw Illumina data. 
 Output: Report in html format. 
 
