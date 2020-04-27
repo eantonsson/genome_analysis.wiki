@@ -7,4 +7,7 @@ I was wondering what all the different transcriptome files were so I read about 
 
 **22 of april** - The output from 2_FastQC Illumina seems to look good. I tried to run Quast by a batch job but a got an error. 
 
-**23 of april** - Managed to run Quast on the output from Canu using a reference genome. I also trimmed the untrimmed transcriptome files. 
+**23 of april** - Managed to run Quast on the output from Canu using a reference genome. I also trimmed the untrimmed transcriptome file using Trimmomatic. 
+
+**24 of april** - Ran FastQC on all the trimmed rna seq reads and also on the untrimmed rna to be able to compare is the trimming increased the quality. 
+
