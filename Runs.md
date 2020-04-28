@@ -44,9 +44,13 @@ Output: The same RNA seq, trimmed.
 
 ## 8_fastQC_rna
 To assess the quality of the raw RNA seq data I used FastQC. 
+Input: The trimmed RNA reads. 
+Output: 
 
 ## 9_fastQC_untrimmed
 To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
+Input: 
+Output: 
 
 ## 10_star
 Star was used to align RNA reads onto the genome assembly. 
