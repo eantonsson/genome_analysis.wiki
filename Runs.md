@@ -13,11 +13,13 @@ Output: Contigs and unitigs in different formats.  It is mainly the contigs I wi
 ## 2_FastQC Illumina
 FastQC does quality controls check. This step is important for becoming aware of problems that might need to be considered in the next steps of the analysis. 
 Input: Raw Illumina data. 
-Output: Report in html format. 
+Output: Report in html format containing graphs and tables. 
 
 **Questions**
 - A fastq file starts with @ and is followed by a sequence identifier. The next line contains the raw sequence. The third line starts with a '+' and is (optionally) followed by the same sequence identifier. The fourth line contains one character for each letter in the sequence and encodes the quality values. 
-- 
+- As mentioned the quality of the data is stored as a character for each letter in the sequence. Paired end reads are often provided as two fastq files so you should in that case have two files (for example R1.fastq and R2.fastq). In the ID on the first row (starting with @) you should also see information about the pair. As I can see in my output I have SRR6058604_scaffold_06.1P_fastqc.* and SRR6058604_scaffold_06.2P_fastqc.*
+- Over all my data seems to be quite good. Starting with the "base per sequence quality" the whole graph is in the green area. The "per sequence GC content" shows that there is no contamination in the sample since there is only one peak. Something that I can see is that the content T and A is higher than the content of G and C and FastQC gives me a warning about this.  I also get a warning about the sequence length distribution saying all sequences are not the same length. 
+- Some libraries create these biases automatically since they use random hexamers as primers. Since I also see the same GC content in the paper I do not think it will affect the rest of the analysis. 
 
 ## 3_BWA
 Input: Contigs as fasta file from the Canu run + raw Illumina data 1P and 2P. 
@@ -44,13 +46,15 @@ Output: The same RNA seq, trimmed.
 
 ## 8_fastQC_rna
 To assess the quality of the raw RNA seq data I used FastQC. 
-Input: The trimmed RNA reads. 
-Output: 
+Input: The trimmed RNA reads (all tissues). 
+Output: Report in html format containing graphs and tables. 
 
 ## 9_fastQC_untrimmed
 To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
-Input: 
-Output: 
+Input: The untrimmed RNA reads (only one tissue were untrimmed). 
+Output: Report in html format containing graphs and tables.  
 
 ## 10_star
 Star was used to align RNA reads onto the genome assembly. 
+Input: 
+Output: 
