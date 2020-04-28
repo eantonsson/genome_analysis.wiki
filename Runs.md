@@ -5,6 +5,11 @@ DNA assembly. Canu is specialized on PacBio reads. Canu does correction, trimmin
 Input: Raw PacBio data. 
 Output: Contigs and unitigs in different formats.  It is mainly the contigs I will use. 
 
+**Questions**
+- The difference between a contig and a unitig. A contig consists of a set of reads that overlap creating a consensus region and a layout including all the reads leaving no gaps. A contig consists of one or more unitigs. A unitig is a special kind of contig. Ideally it is fully consistent with all the data but it can just be consistent with most of the data. 
+- The difference between a contig and a scaffold. Scaffolds is built up of contigs and gaps so the scaffolds are longer. A scaffold has put the contigs in the right order (as well as including gaps) creating a longer sequence. 
+- K-mers are subsequences with length k. 
+
 ## 2_FastQC Illumina
 FastQC does quality controls check. This step is important for becoming aware of problems that might need to be considered in the next steps of the analysis. 
 Input: Raw Illumina data. 
