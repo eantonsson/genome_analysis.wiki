@@ -28,15 +28,25 @@ Input: Contigs fasta file from the Canu run + sorted and indexed bam file from B
 Output: Fixed assembly
 
 ## 5_Quast_DNA
+Quast evaluates how good an assembly is by using a reference genome. 
 Input: Referense genome of scaffold + output contigs fasta file from Canu. 
-Output: 
+Output: Report in different formats, for example html. 
 
 ## 6_Quast_Pilon
+The same analysis was done after the correction with Pilon do show is the correction has been efficient. 
+Input: Referense genome of scaffold + output contigs fasta file from Pilon. 
+Output: Report in different formats, for example html. 
 
 ## 7_Trimmomatic
+Trimmomatic trims, crops and remove adapters from Illumina data. 
+Input: Untrimmed RNA seq (from SRR6040095, Musang King aril 1).
+Output: The same RNA seq, trimmed. 
 
 ## 8_fastQC_rna
+To assess the quality of the raw RNA seq data I used FastQC. 
 
 ## 9_fastQC_untrimmed
+To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
 
 ## 10_star
+Star was used to align RNA reads onto the genome assembly. 
