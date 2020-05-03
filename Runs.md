@@ -39,6 +39,9 @@ The same analysis was done after the correction with Pilon do show is the correc
 Input: Referense genome of scaffold + output contigs fasta file from Pilon. 
 Output: Report in different formats, for example html. 
 
+**Questions**
+- 
+
 ## 7_Trimmomatic
 Trimmomatic trims, crops and remove adapters from Illumina data. 
 Input: Untrimmed RNA seq (from SRR6040095, Musang King aril 1).
