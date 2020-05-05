@@ -41,8 +41,12 @@ The same analysis was done after the correction with Pilon do show is the correc
 Input: Referense genome of scaffold + output contigs fasta file from Pilon. 
 Output: Report in different formats, for example html. 
 
+
+Comparing the Quast reports from run 5 and 6 it is possible to see that, for example, the number of mismatches has decreased after the improvement was done. Long read technologies (PacBio in this case) has higher error rate than short read technologies (Illumina in this case). This could be an explanation of how Pilon managed to correct the draft assembly using short reads. 
+
 **Questions**
-- 
+- The N50 value is the contig length such that, using equal or longer contigs, sum up to 50% of the bases in the assembly. A high N50 means long contigs and few contigs and we want that. It could also be for example N90 with the same logic. The N* measurement is not ideal though, the NG* value also takes the length related to the real genome (reference genome) length into account. 
+- The GC content of the reference is 30.98 % and this exact percentage is reached after Pilon (the GC content was 30.97% before Pilon).
 
 ## 7_Trimmomatic
 Trimmomatic trims, crops and remove adapters from Illumina data. 
