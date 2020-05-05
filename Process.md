@@ -11,5 +11,6 @@ I was wondering what all the different transcriptome files were so I read about 
 
 **24 of april** - Ran FastQC on all the trimmed rna seq reads and also on the untrimmed rna to be able to compare is the trimming increased the quality. 
 
-**4 of may** - Ran Star and started the Trinity run. Started created script for 
+**4 of may** - Ran Star and started the Trinity run. Started created script for Maker. 
 
+**5 of may** - Started running the first step in Maker2 since Trinity and was done. 
