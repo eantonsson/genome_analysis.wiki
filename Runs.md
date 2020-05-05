@@ -22,12 +22,14 @@ Output: Report in html format containing graphs and tables.
 - Some libraries create these biases automatically since they use random hexamers as primers. Since I also see the same GC content in the paper I do not think it will affect the rest of the analysis. 
 
 ## 3_BWA
+BWA was used to map Illumina reads against the primary assembly genome. This is done to figuring out in what order the reads should be in and where on the whole genome so that they together can form a genome sequence. These mapped short reads will later be used to correct the DNA assembly from Canu. 
 Input: Contigs as fasta file from the Canu run + raw Illumina data 1P and 2P. 
 Output: A sam file with mapped short reads. 
 
 ## 4_Pilon
+Pilon was used to improve the draft assembly from Canu. Pilon can find inconsistencies between the long reads assembly and the mapped short reads. The purpose of this was just to improve the assembly. Later the assemblies before and after this step was evaluated using Quast. 
 Input: Contigs fasta file from the Canu run + sorted and indexed bam file from BWA
-Output: Fixed assembly
+Output: Improved assembly. 
 
 ## 5_Quast_DNA
 Quast evaluates how good an assembly is by using a reference genome. 
@@ -58,6 +60,6 @@ Input: The untrimmed RNA reads (only one tissue were untrimmed).
 Output: Report in html format containing graphs and tables.  
 
 ## 10_star
-Star was used to align RNA reads onto the genome assembly. 
-Input: 
+Star was used to map RNA-seq reads using the genome assembly as a reference. 
+Input: A proteome of a closely related species (I used the proteome of Gossypium raimondii), the output of Pilon and the output from Trinity. 
 Output: 
