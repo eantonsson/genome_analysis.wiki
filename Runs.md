@@ -8,7 +8,9 @@ Output: Contigs and unitigs in different formats.  It is mainly the contigs I wi
 **Questions**
 - The difference between a contig and a unitig. A contig consists of a set of reads that overlap creating a consensus region and a layout including all the reads leaving no gaps. A contig consists of one or more unitigs. A unitig is a special kind of contig. Ideally it is fully consistent with all the data but it can just be consistent with most of the data. 
 - The difference between a contig and a scaffold. Scaffolds is built up of contigs and gaps so the scaffolds are longer. A scaffold has put the contigs in the right order (as well as including gaps) creating a longer sequence. 
-- K-mers are subsequences with length k. 
+- K-mers are subsequences with length k. The length of the k-mers you use will affect the assembly. The ideal length depends on the read length and depth and on the sequence compelxity. Long k-mers are good for higher read depths. The consequence if you use too long k-mers is that the low read depths will not get assembled at all since there will not be enough present to find the overlap. If the k-mers are too short there is a risk that things gets joined together even tough they should not. A good thing could be to try different lengths and see what gives the best result. 
+- The read-correction step does, as it sound, a correction before the assembly. Canu looks for high error overlaps and generates corrected sequences. 
+- The results could be quite different given that they use different algorithms
 
 ## 2_FastQC Illumina
 FastQC does quality controls check. This step is important for becoming aware of problems that might need to be considered in the next steps of the analysis. 
