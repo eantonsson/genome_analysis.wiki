@@ -4,6 +4,7 @@ I have chosen to work with scaffold 6.
 DNA assembly. Canu is specialized on PacBio reads. Canu does correction, trimming and assembly. In the assembly phase Canu orders the reads into contigs, generate consensus sequences and graphs of alternate paths. 
 
 `Input:` Raw PacBio data. 
+
 `Output:` Contigs and unitigs in different formats.  It is mainly the contigs I will use. 
 
 The first part of Canu is trimming of the reads. Looking at the report that it outputed from the software I get the information that 266898 reads were processed in the trimming step. 
@@ -19,8 +20,10 @@ Further analysis of the quality of this run and some interesting results from it
 
 ## 2_FastQC Illumina
 FastQC does quality controls check. This step is important for becoming aware of problems that might need to be considered in the next steps of the analysis. 
-Input: Raw Illumina data. 
-Output: Report in html format containing graphs and tables. 
+
+`Input:` Raw Illumina data. 
+
+`Output:` Report in html format containing graphs and tables. 
 
 **Questions**
 - A fastq file starts with @ and is followed by a sequence identifier. The next line contains the raw sequence. The third line starts with a '+' and is (optionally) followed by the same sequence identifier. The fourth line contains one character for each letter in the sequence and encodes the quality values. 
@@ -30,8 +33,10 @@ Output: Report in html format containing graphs and tables.
 
 ## 3_BWA
 BWA was used to map Illumina reads against the primary assembly genome. This is done to figuring out in what order the reads should be in and where on the whole genome so that they together can form a genome sequence. These mapped short reads will later be used to correct the DNA assembly from Canu. 
-Input: Contigs as fasta file from the Canu run + raw Illumina data 1P and 2P. 
-Output: A sam file with mapped short reads. 
+
+`Input:` Contigs as fasta file from the Canu run + raw Illumina data 1P and 2P. 
+
+`Output: `A sam file with mapped short reads. 
 
 ## 4_Pilon
 Pilon was used to improve the draft assembly from Canu. Pilon can find inconsistencies between the long reads assembly and the mapped short reads. The purpose of this was just to improve the assembly. Later the assemblies before and after this step was evaluated using Quast. 
