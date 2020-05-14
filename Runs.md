@@ -2,8 +2,9 @@ I have chosen to work with scaffold 6.
 
 ## 1_Canu
 DNA assembly. Canu is specialized on PacBio reads. Canu does correction, trimming and assembly. In the assembly phase Canu orders the reads into contigs, generate consensus sequences and graphs of alternate paths. 
-`**Input:**` Raw PacBio data. 
-Output: Contigs and unitigs in different formats.  It is mainly the contigs I will use. 
+
+`Input:` Raw PacBio data. 
+`Output:` Contigs and unitigs in different formats.  It is mainly the contigs I will use. 
 
 The first part of Canu is trimming of the reads. Looking at the report that it outputed from the software I get the information that 266898 reads were processed in the trimming step. 
 
