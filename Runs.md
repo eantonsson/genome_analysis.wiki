@@ -7,6 +7,8 @@ DNA assembly. Canu is specialized on PacBio reads. Canu does correction, trimmin
 
 `Output:` Contigs and unitigs in different formats.  It is mainly the contigs I will use. 
 
+**Comments and results**
+
 The first part of Canu is trimming of the reads. Looking at the report that it outputed from the software I get the information that 266898 reads were processed in the trimming step. 
 
 Further analysis of the quality of this run and some interesting results from it can be found under the step 5_Quast_DNA. 
@@ -25,6 +27,8 @@ FastQC does quality controls check. This step is important for becoming aware of
 
 `Output:` Report in html format containing graphs and tables. 
 
+**Comments and results**
+
 **Questions**
 - A fastq file starts with @ and is followed by a sequence identifier. The next line contains the raw sequence. The third line starts with a '+' and is (optionally) followed by the same sequence identifier. The fourth line contains one character for each letter in the sequence and encodes the quality values. 
 - As mentioned the quality of the data is stored as a character for each letter in the sequence. Paired end reads are often provided as two fastq files so you should in that case have two files (for example R1.fastq and R2.fastq). In the ID on the first row (starting with @) you should also see information about the pair. As I can see in my output I have SRR6058604_scaffold_06.1P_fastqc.* and SRR6058604_scaffold_06.2P_fastqc.*
@@ -38,26 +42,40 @@ BWA was used to map Illumina reads against the primary assembly genome. This is 
 
 `Output: `A sam file with mapped short reads. 
 
+**Comments and results**
+
 ## 4_Pilon
 Pilon was used to improve the draft assembly from Canu. Pilon can find inconsistencies between the long reads assembly and the mapped short reads. The purpose of this was just to improve the assembly. Later the assemblies before and after this step was evaluated using Quast. 
-**Input:** Contigs fasta file from the Canu run + sorted and indexed bam file from BWA
-**Output:** Improved assembly. 
+
+`Input:` Contigs fasta file from the Canu run + sorted and indexed bam file from BWA
+
+`Output:` Improved assembly. 
+
+**Comments and results**
 
 The analysis of the corrected assembly from Pilon was, again, done using Quast. The most relevant results are presented under 6_Quast_Pilon.
 
 ## 5_Quast_DNA
 Quast evaluates how good an assembly is by using a reference genome. The software gives an output in different formats, I will be using the one in html. It shows some statistics and graphs. 
-Input: Referense genome of scaffold + output contigs fasta file from Canu. 
-Output: Report in different formats, for example html. 
+
+`Input:` Referense genome of scaffold + output contigs fasta file from Canu. 
+
+`Output:` Report in different formats, for example html. 
+
+**Comments and results**
 
 The N50 value of the assembly was calculated to be 380 819 and the N75 value was 24 321. That is quite good since it means that there are quite long contigs, which is what we want. Though, it would be better to look at the NG50 value since it takes the the reference length into account. The NG50 value is 546 284 and the N75 354 531 which is even better. 
 
 The GC value is 30.97%. The total number of contigs in the assembly is 981. 
 
 ## 6_Quast_Pilon
-The same analysis was done after the correction with Pilon do show is the correction has been efficient. 
-Input: Referense genome of scaffold + output contigs fasta file from Pilon. 
-Output: Report in different formats, for example html. 
+The same analysis was done after the correction with Pilon do show is the correction has been efficient.
+ 
+`Input:` Referense genome of scaffold + output contigs fasta file from Pilon. 
+
+`Output:` Report in different formats, for example html. 
+
+**Comments and results**
 
 Comparing the Quast reports from run 5 and 6 it is possible to see that, for example, the number of mismatches has decreased after the improvement was done. Long read technologies (PacBio in this case) has higher error rate than short read technologies (Illumina in this case). This could be an explanation of how Pilon managed to correct the draft assembly using short reads. 
 
@@ -70,20 +88,37 @@ For example, the software makes deletions if the majority of the valid reads sup
 
 ## 7_Trimmomatic
 Trimmomatic trims, crops and remove adapters from Illumina data. 
-Input: Untrimmed RNA seq (from SRR6040095, Musang King aril 1).
-Output: The same RNA seq, trimmed. 
+
+`Input:` Untrimmed RNA seq (from SRR6040095, Musang King aril 1).
+
+`Output: `The same RNA seq, trimmed. 
+
+**Comments and results**
 
 ## 8_fastQC_rna
 To assess the quality of the raw RNA seq data I used FastQC. 
-Input: The trimmed RNA reads (all tissues). 
-Output: Report in html format containing graphs and tables. 
+
+`Input:` The trimmed RNA reads (all tissues). 
+
+`Output:` Report in html format containing graphs and tables. 
+
+**Comments and results**
 
 ## 9_fastQC_untrimmed
 To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
-Input: The untrimmed RNA reads (only one tissue were untrimmed). 
-Output: Report in html format containing graphs and tables.  
+
+`Input:` The untrimmed RNA reads (only one tissue were untrimmed). 
+
+`Output: `Report in html format containing graphs and tables.  
+
+**Comments and results**
+
 
 ## 10_star
 Star was used to map RNA-seq reads using the genome assembly as a reference. 
-Input: A proteome of a closely related species (I used the proteome of Gossypium raimondii), the output of Pilon and the output from Trinity. 
-Output: 
+
+`Input:` A proteome of a closely related species (I used the proteome of Gossypium raimondii), the output of Pilon and the output from Trinity. 
+
+`Output: `
+
+**Comments and results**
