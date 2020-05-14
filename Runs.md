@@ -5,6 +5,10 @@ DNA assembly. Canu is specialized on PacBio reads. Canu does correction, trimmin
 Input: Raw PacBio data. 
 Output: Contigs and unitigs in different formats.  It is mainly the contigs I will use. 
 
+The first part of Canu is trimming of the reads. Looking at the report that it outputed from the software I get the information that 266898 reads were processed in the trimming step. 
+
+Further analysis of the quality of this run and some interesting results from it can be found under the step 5_Quast_DNA. 
+
 **Questions**
 - The difference between a contig and a unitig. A contig consists of a set of reads that overlap creating a consensus region and a layout including all the reads leaving no gaps. A contig consists of one or more unitigs. A unitig is a special kind of contig. Ideally it is fully consistent with all the data but it can just be consistent with most of the data. 
 - The difference between a contig and a scaffold. Scaffolds is built up of contigs and gaps so the scaffolds are longer. A scaffold has put the contigs in the right order (as well as including gaps) creating a longer sequence. 
@@ -33,21 +37,29 @@ Pilon was used to improve the draft assembly from Canu. Pilon can find inconsist
 Input: Contigs fasta file from the Canu run + sorted and indexed bam file from BWA
 Output: Improved assembly. 
 
+The analysis of the corrected assembly from Pilon was, again, done using Quast. The most relevant results are presented under 6_Quast_Pilon.
+
 ## 5_Quast_DNA
-Quast evaluates how good an assembly is by using a reference genome. 
+Quast evaluates how good an assembly is by using a reference genome. The software gives an output in different formats, I will be using the one in html. It shows some statistics and graphs. 
 Input: Referense genome of scaffold + output contigs fasta file from Canu. 
 Output: Report in different formats, for example html. 
+
+The N50 value of the assembly was calculated to be 380 819 and the N75 value was 24 321. That is quite good since it means that there are quite long contigs, which is what we want. Though, it would be better to look at the NG50 value since it takes the the reference length into account. The NG50 value is 546 284 and the N75 354 531 which is even better. 
+
+The GC value is 30.97%. The total number of contigs in the assembly is 981. 
 
 ## 6_Quast_Pilon
 The same analysis was done after the correction with Pilon do show is the correction has been efficient. 
 Input: Referense genome of scaffold + output contigs fasta file from Pilon. 
 Output: Report in different formats, for example html. 
 
-
 Comparing the Quast reports from run 5 and 6 it is possible to see that, for example, the number of mismatches has decreased after the improvement was done. Long read technologies (PacBio in this case) has higher error rate than short read technologies (Illumina in this case). This could be an explanation of how Pilon managed to correct the draft assembly using short reads. 
 
+The NG50 value from this run was calculated to be 546 201 and the N75 value 354 321. The number of contigs is still the same but according to the NG values the contigs are a little bit shorter. This could be due to the fact that Pilon makes changes with the ambition to improve the assembly. I did not, though, use the option that allows Pilon to open up gaps so that is most likely not what it has done. There could be smaller changes to the contigs. 
+For example, the software makes deletions if the majority of the valid reads support the change. Pilon identifies regions in the assembly where there is sufficient evidence that the assembly does not match the reference. 
+
 **Questions**
-- The N50 value is the contig length such that, using equal or longer contigs, sum up to 50% of the bases in the assembly. A high N50 means long contigs and few contigs and we want that. It could also be for example N90 with the same logic. The N* measurement is not ideal though, the NG* value also takes the length related to the real genome (reference genome) length into account. 
+- The N50 value is the contig length such that, using equal or longer contigs, sum up to 50% of the bases in the assembly. A high N50 means long contigs and few contigs and we want that. As an example a genome with a lot repetitive parts or reads with low quality would generate a low N50 value. It could also be for example N90 with the same logic. The N* measurement is not ideal though, the NG* value also takes the length related to the real genome (reference genome) length into account. Comparing N* values between two genomes with different genome size is not really useful.  
 - The GC content of the reference is 30.98 % and this exact percentage is reached after Pilon (the GC content was 30.97% before Pilon).
 
 ## 7_Trimmomatic
