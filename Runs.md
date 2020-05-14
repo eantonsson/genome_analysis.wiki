@@ -34,8 +34,8 @@ Output: A sam file with mapped short reads.
 
 ## 4_Pilon
 Pilon was used to improve the draft assembly from Canu. Pilon can find inconsistencies between the long reads assembly and the mapped short reads. The purpose of this was just to improve the assembly. Later the assemblies before and after this step was evaluated using Quast. 
-Input: Contigs fasta file from the Canu run + sorted and indexed bam file from BWA
-Output: Improved assembly. 
+**Input:** Contigs fasta file from the Canu run + sorted and indexed bam file from BWA
+**Output:** Improved assembly. 
 
 The analysis of the corrected assembly from Pilon was, again, done using Quast. The most relevant results are presented under 6_Quast_Pilon.
 
