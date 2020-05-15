@@ -66,7 +66,9 @@ Quast evaluates how good an assembly is by using a reference genome. The softwar
 
 The N50 value of the assembly was calculated to be 380 819 and the N75 value was 24 321. That is quite good since it means that there are quite long contigs, which is what we want. Though, it would be better to look at the NG50 value since it takes the the reference length into account. The NG50 value is 546 284 and the N75 354 531 which is even better. 
 
-The GC value is 30.97%. The total number of contigs in the assembly is 981. 
+The GC content is 30.97% and the GC of the reference is 30.98%. The total number of contigs in the assembly is 981. 
+
+A quite big difference between my assembly and the reference genome is the total length
 
 ## 6_Quast_Pilon
 The same analysis was done after the correction with Pilon do show is the correction has been efficient.
