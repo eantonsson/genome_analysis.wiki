@@ -14,6 +14,9 @@ The first part of Canu is trimming of the reads. Looking at the report that it o
 Further analysis of the quality of this run and some interesting results from it can be found under the step 5_Quast_DNA. 
 
 **Questions**
+- Canu gives a report as an output, this report includes information about the trimming and correction steps, for example number of reads that were deleted versus kept. The software also outputs different files containing reads and contigs after the different stages in the run. You also receive graphs with for example positions of unitigs. 
+- Correction, trimming and untigging are the main steps that generate output in Canu. 
+- I expected as many contigs as they got in the article but I realised, of course, that there could be variations. I received 981 contigs from my run. 
 - The difference between a contig and a unitig. A contig consists of a set of reads that overlap creating a consensus region and a layout including all the reads leaving no gaps. A contig consists of one or more unitigs. A unitig is a special kind of contig. Ideally it is fully consistent with all the data but it can just be consistent with most of the data. 
 - The difference between a contig and a scaffold. Scaffolds is built up of contigs and gaps so the scaffolds are longer. A scaffold has put the contigs in the right order (as well as including gaps) creating a longer sequence. 
 - K-mers are subsequences with length k. The length of the k-mers you use will affect the assembly. The ideal length depends on the read length and depth and on the sequence compelxity. Long k-mers are good for higher read depths. The consequence if you use too long k-mers is that the low read depths will not get assembled at all since there will not be enough present to find the overlap. If the k-mers are too short there is a risk that things gets joined together even tough they should not. A good thing could be to try different lengths and see what gives the best result. 
@@ -36,13 +39,19 @@ FastQC does quality controls check. This step is important for becoming aware of
 - Some libraries create these biases automatically since they use random hexamers as primers. Since I also see the same GC content in the paper I do not think it will affect the rest of the analysis. 
 
 ## 3_BWA
-BWA was used to map Illumina reads against the primary assembly genome. This is done to figuring out in what order the reads should be in and where on the whole genome so that they together can form a genome sequence. These mapped short reads will later be used to correct the DNA assembly from Canu. 
+BWA was used to map Illumina reads against the primary assembly genome. This is done to figuring out in what order the reads should be in and where on the whole genome so that they together can form a genome sequence. These mapped short reads will later be used to correct the DNA assembly from Canu. Under this step I also used samtools to convert the SAM file into a BAM file since BAM format was needed in the Pilon step. Samtools is a set of tools for post-processing alignments and interacting with the. I used it to convert between formats, to sort the alignments and then finally to index them. 
 
 `Input:` Contigs as fasta file from the Canu run + raw Illumina data 1P and 2P. 
 
 `Output: `A sam file with mapped short reads. 
 
 **Comments and results**
+The BWA software does not output any information about the run, other than the result. I will, tough, evaluate the assembly after the next step (Pilon) where I use the BWA output. 
+
+**Questions**
+_Samtools_
+- A SAM file is in tab-delimited text format. It has a header section (this is optimal) and an alignment section. Only the header section starts with an @. The alignment lines has 11 fields with information about the alignment, for example mapping position, template length and read quality. There is also a variable number of optional lines with information specific for the aligner. BAM is the compressed binary version of SAM and cannot really be interpreted by humans. 
+- VCF is a text file. It is the standard for storing variant data. VCF contains lines of meta-data and a header line apart from the data lines. The data lines contains information about a position in the genome. BCF is the binary version of VCF (a bit like BAM and SAM), it contain the same information.
 
 ## 4_Pilon
 Pilon was used to improve the draft assembly from Canu. Pilon can find inconsistencies between the long reads assembly and the mapped short reads. The purpose of this was just to improve the assembly. Later the assemblies before and after this step was evaluated using Quast. 
