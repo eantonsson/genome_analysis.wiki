@@ -128,8 +128,22 @@ Trimmomatic trims, crops and remove adapters from Illumina data.
 `Output: `The same RNA seq, trimmed. 
 
 **Comments and results**
+I only used LEADING and not TRAILING and SLIDINGWINDOW. This, of course, could have affected the results but probably not to have too much effect to the finish product since it is only from one tissue. I will not choose this tissue for the differential expression step due do this miss. 
 
 **Questions**
+- How many reads have been discarded after trimming?
+0.00 % were discarded in the trimming. 
+- How can this affect your future analyses and results?
+This is probably much too few. In the next step, which is the alignment, the reads will not just be mapped to the genome if they are incorrect. I will then only use one sequence for the annotation and then only two for the differential expression. So this will not effect that much more. 
+- How is the quality of your data after trimming?
+The quality is not very good. Much has not happened which makes sense since no reads were discarded. Looking at the "per base sequence quality" one can see that the quality of the bases is good at the beginning of the sequence but that it is on the red fields in the end of the sequence, which means that is poor quality. The graph over GC content shows at least two peaks whereas the reference assembly only has one. This makes it look like som kind of contamination.
+- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+LEADING: It cuts bases off the start of the read. 
+TRAILING: It cuts bases off the end of the read. 
+Both these options works with a threshold for quality. 
+Since I only used the LEADING option and not TRAILING it makes sense that the start of the reads looks good but not the ends, as mentioned in the previous question. 
+SLIDINGWINDOW: It performs a sliding window approach meaning it reads the whole read and clips the read if the quality inside the window is bellow the threshold. 
+
 ## 8_fastQC_rna
 To assess the quality of the raw RNA seq data I used FastQC. 
 
@@ -173,6 +187,8 @@ Trinity is an assembler for transcript sequences from Illumina data. It provides
 
 **Comments and results**
 Trinity does not really output any report or graphs that can give information about the intermediate steps or the final result. 
+
+The reason why I chose SRR6040092
 
 **Questions**
 
