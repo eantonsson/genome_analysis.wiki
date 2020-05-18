@@ -91,13 +91,13 @@ The N50 value of the assembly was calculated to be 380 819 and the N75 value was
 
 The GC content is 30.97% and the GC of the reference is 30.98%. The total number of contigs in the assembly is 981. 
 
-A quite big difference between my assembly and the reference genome is the total length
+A quite big difference between my assembly and the reference genome is the total length. The reference's length is 26 551 601 base pairs and my assembly's is 37 535 021 base pairs. It is hard to say what this could be due to. I will come back to this question after the correction in Pilon has been done to see if the difference has increased.  
 
 **Questions**
 - How does your assembly compare with the reference assembly? What can have
 caused the differences?
 I have written about this above. 
--Why do you think your assembly is better/worse than the public one? 
+- Why do you think your assembly is better/worse than the public one? 
 Probably my assembly is a bit worse then the reference. I think that my assembly could be a bit better if I laid some time on optimizing the settings for my run. No I just went with the basic settings, more or less, since I am not very experienced yet. I could do some more research and try to use more of the things that Canu can offer. But I think that my assembly is good enough for being able to do my project.  
 
 ## 6_Quast_Pilon
@@ -113,6 +113,8 @@ Comparing the Quast reports from run 5 and 6 it is possible to see that, for exa
 
 The NG50 value from this run was calculated to be 546 201 and the N75 value 354 321. The number of contigs is still the same but according to the NG values the contigs are a little bit shorter. This could be due to the fact that Pilon makes changes with the ambition to improve the assembly. I did not, though, use the option that allows Pilon to open up gaps so that is most likely not what it has done. There could be smaller changes to the contigs. 
 For example, the software makes deletions if the majority of the valid reads support the change. Pilon identifies regions in the assembly where there is sufficient evidence that the assembly does not match the reference. 
+
+The length of the assembly is now 37 518 283 base pairs, in other words it has not changed much. At least the difference has decreased and not increased. The differences can, once again, have to do with the settings. Creating the reference assembly the software that was used might have had higher thresholds for accepting contigs or lower threshold for deleting/not accepting sequences that did not have enough evidence. It is always a balance between discarding too much and accepting false results. The best way to solve problems like these is to test different settings and evaluate the result critically. 
 
 **Questions**
 - The N50 value is the contig length such that, using equal or longer contigs, sum up to 50% of the bases in the assembly. A high N50 means long contigs and few contigs and we want that. As an example a genome with a lot repetitive parts or reads with low quality would generate a low N50 value. It could also be for example N90 with the same logic. The N* measurement is not ideal though, the NG* value also takes the length related to the real genome (reference genome) length into account. Comparing N* values between two genomes with different genome size is not really useful.  
