@@ -177,15 +177,22 @@ Star was used to map RNA-seq reads using the genome assembly as a reference. It 
 **Comments and results**
 Star outputs Log.final.out files that summarize mapping statistics from the job. There is one file fore each tissue.  
 
-| First Header  | Second Header |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-
-
 **Questions**
 - What percentage of your reads map back to your contigs? Why do you think that
 is?
+Bellow is a table with the percentage of mapped reads for each of the different tissues. 
+
+| Tissue  | Uniquely mapped reads % |
+| ------------- | ------------- |
+| SRR6040092  | 91.24%  |
+| SRR6040093  | 89.33%  |
+| SRR6040094  | 83.64%  |
+| SRR6040095  | 0.00%  |
+| SRR6040096  | 89.07%  |
+| SRR6040097  | 91.29%  |
+| SRR6156066  | 87.49%  |
+| SRR6156067  | 84.23%  |
+| SRR6156069  | 87.55%  |
 
 
 ## 11_Trinity
