@@ -106,6 +106,7 @@ Trimmomatic trims, crops and remove adapters from Illumina data.
 
 **Comments and results**
 
+**Questions**
 ## 8_fastQC_rna
 To assess the quality of the raw RNA seq data I used FastQC. 
 
@@ -115,21 +116,51 @@ To assess the quality of the raw RNA seq data I used FastQC.
 
 **Comments and results**
 
+**Questions**
+
 ## 9_fastQC_untrimmed
 To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
 
-`Input:` The untrimmed RNA reads (only one tissue were untrimmed). 
+`Input:` The untrimmed RNA reads (only one tissue was untrimmed). 
 
 `Output: `Report in html format containing graphs and tables.  
 
 **Comments and results**
+I looked at the results from the raw data and compared it to the trimmed data. Overall it did not look very good. The "per sequence quality score", though, was good even before the trimming was done. The GC content was as bad both before and after. The 
 
+**Questions**
 
 ## 10_star
-Star was used to map RNA-seq reads using the genome assembly as a reference. 
+Star was used to map RNA-seq reads using the genome assembly as a reference. It was used instead of Tophat, which was first planned. Star is 
 
 `Input:` A proteome of a closely related species (I used the proteome of Gossypium raimondii), the output of Pilon and the output from Trinity. 
 
 `Output: `
 
 **Comments and results**
+
+**Questions**
+
+## 11_Trinity
+Trinity is an assembler for transcript sequences from Illumina data. It provides a robust de novo reconstruction of transcriptomes from RNA-seq data. 
+
+`Input:` The output from Star sorted and converted into BAM. Only the SRR6040092 tissue.  
+
+`Output: ` Assembled transcriptome. 
+
+**Comments and results**
+Trinity does not really output any report or graphs that can give information about the intermediate steps or the final result. 
+
+**Questions**
+
+## 12_Maker2
+Maker2 is a structural annotation pipeline. It runs multiple gene callers and, based on collective evidence, it creates consensus predictions. 
+
+`Input:` 
+
+`Output: `
+
+**Comments and results**
+
+**Questions**
+- Eukaryotic genomes contains more repetitive sequences which makes annotation a bit more complicated. This also has to do with the fact that eukaryotes have to do with post transcriptional modifications and alternative splicing. 
