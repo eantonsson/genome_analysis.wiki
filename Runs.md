@@ -168,15 +168,25 @@ I looked at the results from the raw data and compared it to the trimmed data. O
 **Questions**
 
 ## 10_star
-Star was used to map RNA-seq reads using the genome assembly as a reference. It was used instead of Tophat, which was first planned. Star is 
+Star was used to map RNA-seq reads using the genome assembly as a reference. It was used instead of Tophat, which was first planned. Star will map the reads to the genome. 
 
-`Input:` A proteome of a closely related species (I used the proteome of Gossypium raimondii), the output of Pilon and the output from Trinity. 
+`Input:` The output from Pilon and the trimmed RNA reads from all tissues. 
 
-`Output: `
+`Output: ` Aligned RNA from each tissue in separate files. 
 
 **Comments and results**
+Star outputs Log.final.out files that summarize mapping statistics from the job. There is one file fore each tissue.  
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
 
 **Questions**
+- What percentage of your reads map back to your contigs? Why do you think that
+is?
+
 
 ## 11_Trinity
 Trinity is an assembler for transcript sequences from Illumina data. It provides a robust de novo reconstruction of transcriptomes from RNA-seq data. 
@@ -195,10 +205,9 @@ The reason why I chose SRR6040092
 ## 12_Maker2
 Maker2 is a structural annotation pipeline. It runs multiple gene callers and, based on collective evidence, it creates consensus predictions. 
 
-`Input:` 
+`Input:` A proteome of a closely related species (I used the proteome of Gossypium raimondii), the output of Pilon and the output from Trinity. 
 
 `Output: `
-
 **Comments and results**
 
 **Questions**
