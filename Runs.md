@@ -194,6 +194,19 @@ Bellow is a table with the percentage of mapped reads for each of the different 
 | SRR6156067  | 84.23%  |
 | SRR6156069  | 87.55%  |
 
+Bellow the number of unmapped reads for each tissue are presented. The reads have not been mapped since they were too short. No reads were unmapped due to too many mismatches. Some reads were unmapped due to other reasons. The largest number of unmapped reads are due to the reads being to short, therefore these number are presented in this table. 
+| Tissue  | Number of reads unmapped: too many mismatches | Number of reads unmapped: too short |
+| ------------- | ------------- |
+| SRR6040092  | 20098  |
+| SRR6040093  | 16458  |
+| SRR6040094  | 31274  |
+| SRR6040095  | 0  |
+| SRR6040096  | 25299  |
+| SRR6040097  | 20481  |
+| SRR6156066  | 21499  |
+| SRR6156067  | 32222  |
+| SRR6156069  | 27713  |
+
 
 ## 11_Trinity
 Trinity is an assembler for transcript sequences from Illumina data. It provides a robust de novo reconstruction of transcriptomes from RNA-seq data. 
