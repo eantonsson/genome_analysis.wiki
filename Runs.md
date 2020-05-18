@@ -195,7 +195,8 @@ Bellow is a table with the percentage of mapped reads for each of the different 
 | SRR6156069  | 87.55%  |
 
 Bellow the number of unmapped reads for each tissue are presented. The reads have not been mapped since they were too short. No reads were unmapped due to too many mismatches. Some reads were unmapped due to other reasons. The largest number of unmapped reads are due to the reads being to short, therefore these number are presented in this table. 
-| Tissue  | Number of reads unmapped: too many mismatches | Number of reads unmapped: too short |
+
+| Tissue  | Number of reads unmapped: too short |
 | ------------- | ------------- |
 | SRR6040092  | 20098  |
 | SRR6040093  | 16458  |
