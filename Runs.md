@@ -208,6 +208,8 @@ Bellow the number of unmapped reads for each tissue are presented. The reads hav
 | SRR6156067  | 32222  |
 | SRR6156069  | 27713  |
 
+- Do you see big differences between replicates?
+The major difference is the SRR6040095 tissue, the tissue that I trimmed myself. This tissue got the value zero on all the output statistics. This is another proof of the fact that the trimming was done poorly. 
 
 ## 11_Trinity
 Trinity is an assembler for transcript sequences from Illumina data. It provides a robust de novo reconstruction of transcriptomes from RNA-seq data. 
