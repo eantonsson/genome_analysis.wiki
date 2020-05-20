@@ -229,8 +229,6 @@ Trinity does not really output any report or graphs that can give information ab
 
 The reason why I chose SRR6040092 was that it had okey results both in FastQC and in Star and I only needed one tissue due to storage limitations. 
 
-**Questions**
-
 ## 12_Maker2
 Maker2 is a structural annotation pipeline. It runs multiple gene callers and, based on collective evidence, it creates consensus predictions. 
 
@@ -240,4 +238,19 @@ Maker2 is a structural annotation pipeline. It runs multiple gene callers and, b
 **Comments and results**
 
 **Questions**
-- Eukaryotic genomes contains more repetitive sequences which makes annotation a bit more complicated. This also has to do with the fact that eukaryotes have to do with post transcriptional modifications and alternative splicing. 
+- What types of features are detected by the software? Which ones are more reliable
+a priori?
+
+- How many features of each kind are detected in your contigs? Do you detect the
+same number of features as the authors? How do they differ?
+
+- Why is it more difficult to do the functional annotation in eukaryotic genomes?
+Eukaryotic genomes contains more repetitive sequences which makes annotation a bit more complicated. This also has to do with the fact that eukaryotes have to do with post transcriptional modifications and alternative splicing. 
+
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
+would you tackle that problem?
+
+- How can you evaluate the quality of the obtained functional annotation?
+
+- How comparable are the results obtained from two different structural annotation
+softwares?
