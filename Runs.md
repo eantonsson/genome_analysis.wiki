@@ -155,7 +155,7 @@ To assess the quality of the raw RNA seq data I used FastQC.
 Over all the results 
 **Questions**
 - How is the quality of your data?
-Over all 
+Over all the quality is quite good. All the tissues also show similar results, there is not really any tissue that stands out except for the RNA read data that I trimmed myself, SRR6040095. I have written about this in the section 7_Trimmomatic. All the other tissued has their "per base sequence quality"-graphs on the green area, which is good. The tissues SRR6156066, SRR6156069 and SRR6040094 fail or get warnings on the "per sequence GC content", the other tissues pass.  
 
 ## 9_fastQC_untrimmed
 To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
@@ -223,7 +223,7 @@ Trinity is an assembler for transcript sequences from Illumina data. It provides
 **Comments and results**
 Trinity does not really output any report or graphs that can give information about the intermediate steps or the final result. 
 
-The reason why I chose SRR6040092
+The reason why I chose SRR6040092 was that it had okey results both in FastQC and in Star and I only needed one tissue due to storage limitations. 
 
 **Questions**
 
