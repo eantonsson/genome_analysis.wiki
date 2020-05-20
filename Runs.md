@@ -157,6 +157,10 @@ Over all the results
 - How is the quality of your data?
 Over all the quality is quite good. All the tissues also show similar results, there is not really any tissue that stands out except for the RNA read data that I trimmed myself, SRR6040095. I have written about this in the section 7_Trimmomatic. All the other tissued has their "per base sequence quality"-graphs on the green area, which is good. The tissues SRR6156066, SRR6156069 and SRR6040094 fail or get warnings on the "per sequence GC content", the other tissues pass.  
 
+- What can generate the issues you observe in your data? Can these cause any
+problems during subsequent analyses?
+Since I will not move on with every tissue the most important step will be to choose the a good tissue to proceed with. I will for example not choose SRR6156066, SRR6156069 or SRR6040094. I think this is the best way to avoid problems in further analysis.
+
 ## 9_fastQC_untrimmed
 To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
 
