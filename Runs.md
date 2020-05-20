@@ -136,7 +136,7 @@ I only used LEADING and not TRAILING and SLIDINGWINDOW. This, of course, could h
 - How can this affect your future analyses and results?
 This is probably much too few. In the next step, which is the alignment, the reads will not just be mapped to the genome if they are incorrect. I will then only use one sequence for the annotation and then only two for the differential expression. So this will not effect that much more. 
 - How is the quality of your data after trimming?
-The quality is not very good. Much has not happened which makes sense since no reads were discarded. Looking at the "per base sequence quality" one can see that the quality of the bases is good at the beginning of the sequence but that it is on the red fields in the end of the sequence, which means that is poor quality. The graph over GC content shows at least two peaks whereas the reference assembly only has one. This makes it look like som kind of contamination.
+The quality is not very good. Much has not happened which makes sense since no reads were discarded. Looking at the "per base sequence quality" one can see that the quality of the bases is good at the beginning of the sequence but that it is on the red fields in the end of the sequence, which means that is poor quality. The graph over GC content shows at least two peaks whereas the reference assembly only has one. This makes it look like some kind of contamination.
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 LEADING: It cuts bases off the start of the read. 
 TRAILING: It cuts bases off the end of the read. 
@@ -152,8 +152,10 @@ To assess the quality of the raw RNA seq data I used FastQC.
 `Output:` Report in html format containing graphs and tables. 
 
 **Comments and results**
-
+Over all the results 
 **Questions**
+- How is the quality of your data?
+Over all 
 
 ## 9_fastQC_untrimmed
 To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
