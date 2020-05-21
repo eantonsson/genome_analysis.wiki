@@ -254,3 +254,25 @@ would you tackle that problem?
 
 - How comparable are the results obtained from two different structural annotation
 softwares?
+
+## 13_Htseq
+ 
+
+`Input:` 
+
+`Output: `
+
+**Comments and results**
+
+**Questions**
+
+## 14_DeSeq2
+DeSeq2 is an R package. Its purpose is to estimate variance-mean dependence in count data and test for differential expression based on a model that uses the negative binomial distribution. 
+
+`Input:` 
+
+`Output: `
+
+**Comments and results**
+
+**Questions**
