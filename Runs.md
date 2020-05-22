@@ -236,6 +236,7 @@ Maker2 is a structural annotation pipeline. It runs multiple gene callers and, b
 
 `Output: `
 **Comments and results**
+I really had some struggles with running maker. For the second run the genome.ann and genome.dna became empty. I tried running maker2zff with different threshold and also without filter with the -n flag but it all was without success. I looked through my generated files to make sure everything in the stage before has gone well and it looked like it had. I then decided to follow another pipeline, https://github.com/sujaikumar/assemblage/blob/master/README-annotation.md?fbclid=IwAR00K2kX40Ruluw4xSNOeyM8JonW0roGB15iWhBjmEANF0iNqgnFrqFhjY0, since I did not what else to do. 
 
 **Questions**
 - What types of features are detected by the software? Which ones are more reliable
