@@ -270,6 +270,8 @@ softwares?
 ## 14_DeSeq2
 DeSeq2 is an R package. Its purpose is to estimate variance-mean dependence in count data and test for differential expression based on a model that uses the negative binomial distribution. 
 
+I chose to compare leaf to root
+
 `Input:` 
 
 `Output: `
