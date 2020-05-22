@@ -160,13 +160,21 @@ Over all the results
 - How is the quality of your data?
 Over all the quality is quite good. All the tissues also show similar results, there is not really any tissue that stands out except for the RNA read data that I trimmed myself, SRR6040095. I have written about this in the section 7_Trimmomatic. All the other tissued has their "per base sequence quality"-graphs on the green area, which is good. The tissues SRR6156066, SRR6156069 and SRR6040094 fail or get warnings on the "per sequence GC content", the other tissues pass. 
 
-The images bellow show examples how my different plots looked like. The first one is SRR6040092 and the second is SRR6040095. It is a clear difference and, as mentioned in 7_Trimmomatic, the quality of SRR6040095 decreases at the end. 
+The images bellow show examples how the different per base sequence quality-plots looked like. The first one is SRR6040092 and the second is SRR6040095. It is a clear difference and, as mentioned in 7_Trimmomatic, the quality of SRR6040095 decreases at the end. 
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/SRR6040092_scaffold_06.1P.trimmed.fastq.png]]
-SRR6040092
+**SRR6040092**
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/SRR6040095_scaffold_06.1P.trimmed.fastq.png]]
-SRR6040095
+**SRR6040095**
+
+Here is another set of images. These show the per sequence GC content-graphs from the tissues SRR6040092 and SRR6040094. Once again to show the differences between the different samples and how the quality varies, as described. 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/SRR6040092_gc.png]]
+**SRR6040092**
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/SRR6040094_gc.png]]
+**SRR6040094**
 
 - What can generate the issues you observe in your data? Can these cause any
 problems during subsequent analyses?
