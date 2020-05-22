@@ -119,7 +119,9 @@ The length of the assembly is now 37 518 283 base pairs, in other words it has n
 
 **Questions**
 - The N50 value is the contig length such that, using equal or longer contigs, sum up to 50% of the bases in the assembly. A high N50 means long contigs and few contigs and we want that. As an example a genome with a lot repetitive parts or reads with low quality would generate a low N50 value. It could also be for example N90 with the same logic. The N* measurement is not ideal though, the NG* value also takes the length related to the real genome (reference genome) length into account. Comparing N* values between two genomes with different genome size is not really useful.  
-- The GC content of the reference is 30.98 % and this exact percentage is reached after Pilon (the GC content was 30.97% before Pilon).
+- The GC content of the reference is 30.98 % and this exact percentage is reached after Pilon (the GC content was 30.97% before Pilon). The image bellow shows the graph of GC content. The red line is my assembly and the dotted black is the reference. 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/quast.png]]
 
 ## 7_Trimmomatic
 Trimmomatic trims, crops and remove adapters from Illumina data. 
