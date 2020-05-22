@@ -14,3 +14,7 @@ I was wondering what all the different transcriptome files were so I read about 
 **4 of may** - Ran Star and started the Trinity run. Started created script for Maker. 
 
 **5 of may** - Started running the first step in Maker2 since Trinity and was done. 
+
+**21 of may** - It was a while ago I wrote. I had a lot of struggles with Maker2. First I got some errors that I did not understand so I tried a lot of things and checked a lot of files and then i decided to rerun the first maker run. Then I overcame that problem. I have now worked with other error and now the fact the my genome.ann and genome.dna files are empty. I have tried it all and now I will try to rerun it again. 
+
+**22 of may** - The rerunning did not work. I now have started working with another pipeline. I have run GeneMark and now I am running Augustus. I have also prepped for HTSeq and DeSeq2. I have also worked a lot on writing on my wiki as I have been waiting to get help. Now I am hoping that this will work and that I have gotten results. 
