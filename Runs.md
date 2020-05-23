@@ -300,3 +300,15 @@ I expected that the results could be a bit weird since for example the sample SR
 
 
 **Questions**
+
+
+## 15_MUMmerplot
+I chose to run one more quality assessment of my genome assembly outputed from Pilon. This time I did it using MUMmerplot. 
+
+`Input:` Reference genome and my corrected genome assembly (from Pilon). 
+
+`Output: ` Graph with information about the quality of the assembly. 
+
+**Comments and results** 
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/mummer_pilon_assesment.png]]
+**Questions**
