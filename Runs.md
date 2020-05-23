@@ -311,4 +311,7 @@ I chose to run one more quality assessment of my genome assembly outputed from P
 
 **Comments and results** 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/mummer_pilon_assesment.png]]
+
+This is the graph that MUMmerplot outputs. The x-axis shows the reference contigs and the y-axis my contigs. The dots represents the maximal unique matches (MUMs) between the two sequences. The red dots are the forward MUMs and the blue one are the reversed. A line of dots with the slope +1 tells us that there is a segment of conservation between the sequences. This is, more or less, what we can see in this image. It is a somewhat straight line and this shows that my assembly is similar to the reference genome, which is good. Again, I think that my assembly is worse then the reference and I think this could be solved by optimizing the options in Canu and Pilon when running the analysis. 
+
 **Questions**
