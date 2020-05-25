@@ -280,10 +280,12 @@ Htseq is a software for counting reads in features.
 
 `Input:` The out from Star and the output from maker2. All tissue. 
 
-`Output: `
+`Output: ` A count.txt file for each tissue. 
 
 **Comments and results**
-I thought that I could just as well run all tissues if I wanted to do multiple comparisions. 
+I thought that I could just as well run all tissues if I wanted to do multiple comparisons. 
+
+The SRR6040095 count file is totally empty. I knew before that the quality of this file was not very good but I did not think it would effect the results this much. 
 
 **Questions**
 
@@ -293,10 +295,14 @@ DeSeq2 is an R package. Its purpose is to estimate variance-mean dependence in c
 
 `Input:` Output from htseq. Only the tissues SRR6040094 SRR6040095 SRR6040096 SRR6040097 SRR6156066 SRR6156067 SRR6156069. 
 
-`Output: `
+`Output: ` 
 
 **Comments and results**
 I expected that the results could be a bit weird since for example the sample SRR6040095 had not been trimmed that well. But I though that I still wanted it to be a part of the analysis, I wanted to compare aril 1, 2 and 3 in both the cultivars. I chose to compare the different cultivars to be able make some comparisons to the article and also because the goal of this project was to learn more the Durian fruit I and I thought that analyzing the aril would be the most interesting.  
+
+
+_MA-plot_
+The y-axis shows log fold change (A) and the x-axis shows log of the mean of expression counts (M).
 
 
 **Questions**
