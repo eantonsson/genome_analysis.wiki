@@ -178,7 +178,7 @@ Here is another set of images. These show the per sequence GC content-graphs fro
 
 - What can generate the issues you observe in your data? Can these cause any
 problems during subsequent analyses?
-Since I will not move on with every tissue the most important step will be to choose the a good tissue to proceed with. I will for example not choose SRR6156066, SRR6156069 or SRR6040094. I think this is the best way to avoid problems in further analysis.
+Since I will not move on with every tissue the most important step will be to choose the a good tissue to proceed with. I could for example try to avoid SRR6156066, SRR6156069 or SRR6040094. I think this is the best way to avoid problems in further analysis but it is hard to say at this stage. If I have to choose some of these tissues it could effect the result but the most important thing is to have this in mind before drawing biological conclusions. 
 
 ## 9_fastQC_untrimmed
 To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
@@ -295,11 +295,11 @@ DeSeq2 is an R package. Its purpose is to estimate variance-mean dependence in c
 
 `Input:` Output from htseq. Only the tissues SRR6040094 SRR6040095 SRR6040096 SRR6040097 SRR6156066 SRR6156067 SRR6156069. 
 
-`Output: ` 
+`Output: ` Different graphs and plots. 
 
 **Comments and results**
+## Aril vs aril
 I expected that the results could be a bit weird since for example the sample SRR6040095 had not been trimmed that well. But I though that I still wanted it to be a part of the analysis, I wanted to compare aril 1, 2 and 3 in both the cultivars. I chose to compare the different cultivars to be able make some comparisons to the article and also because the goal of this project was to learn more the Durian fruit I and I thought that analyzing the aril would be the most interesting.  
-
 
 _MA-plot_
 The y-axis shows log fold change (A) and the x-axis shows log of the mean of expression counts (M). If there wasn't any difference between the two cultivars all the dots would be at y=0 (since log(1)=0). If the gene was upregulated it would have a positive y-value and the opposite if it was downregulated.  As you can see in my plot (seen bellow) some genes seems to be the same in both Musang King and Monthong but I would say it is not the majority. A lot of genes differ. It is hard to say if this is due to the sample preparation or (more likely) the analysis steps I have performed or if it is an actual different between the cultivars. I think one could guess that there, at least, is some differences in the different aril since we see a lot of dots that is not on 0. 
@@ -308,22 +308,49 @@ The red dots in the plot is the genes that has an adjusted p-value below 0.1. Th
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/MA-plot.png]]
 
+I also chose to do a MA-plot for the shrunken log2 fold changes since this was supposed to remove noice from low count genes that were associated with log2 fold changes, which is more useful. The result was a bit confusing (the plot is shown below). Here it looks like there is no difference at all between the cultivars (except maybe two genes). 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/shrunken_MA-plot.png]]
+
 _Volcano plot_
-I also chose to do a volcano plot, shown below. The green dots are the genes that have adjusted p-value under 0.1 and log2fold change over 1 or under -1. This is quite similar to the MA-plot but I wanted to visualize it in yet another way. The x-axis is the log2fold change and the y-axis shows the p-value. 
+I also chose to do a volcano plot, shown below. The green dots are the genes that have adjusted p-value under 0.1 and log2fold change over 1 or under -1. This is quite similar to the MA-plot but I wanted to visualize it in yet another way. The x-axis is the log2fold change and the y-axis shows the p-value. We can see that it is quite similar to the MA-plot and I can draw the same conclusions. That the gene with good adjusted p-values shows on a difference between the cultivars. 
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/volcano-plot.png]]
 
 _PCA plot_
-I also ran a PCA on the samples. The plot if shown below. I have a high variance for group 1 (Musang King). Ideally the different groups would be close to each other, which is not the case here. It is hard to say what the reason for this is. I went back to the analysis of the different samples (SRR6040092 and SRR6040097) earlier in my project. Both of these samples had pretty good quality from the beginning so it might have been due other factors in the recent analysis. The two groups can, though, be separated by a straight line so there could just be variation within the arils that causes this. 
+I also ran a PCA on the samples. The plot if shown below. There is a high variance in PC1 and the samples of group 2 (Monthong) are quite far from each other. Ideally the different groups would be close to each other, which is not the case here. It is hard to say what the reason for this is. I went back to the analysis of the different samples (SRR6040092 and SRR6040097) earlier in my project. Both of these samples had pretty good quality from the beginning so it might have been due other factors in the recent analysis. The two groups can, though, be separated by a straight line so there could just be variation within the arils that causes this. 
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/PCA-plot.png]]
 
+_P-values_
+I had only 4 genes that had an adjusted p-value under 0.1 and these 4 genes' adjusted p-values were also under 0.05. I chose to go with the adjusted p-values since it is to prefer. These small amount of genes that can be considered statistically significant are, of course not, what I would have wished but since I have had some struggles with Maker2 I had not expected perfect results. 
+
+## Aril vs. leaf
+Overall this analysis gave much more interesting results. The reason for this could be that I did not use aril 1 in the comparison between the two cultivars and that the analysis would have been better with one more replicate. Though, I only used one replicate for the leaf (since there were not any else). It could also be that there actually is bigger differences between the aril and the leaf than between the arils of the different cultivars. That is actually what I would have expected. Since a leaf of the fruit is quite different from its aril. There are different shapes, different colors, different structures, they taste and smell different. So i is very likely that there are differences between the aril and the leaf, just as my analysis tells me. 
+
+_MA-plot_
+There are much more statistically significant genes here in this MA-plot (see below). Apart from that the distribution looks quite the same. 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/MA-plot_al.png]]
+
+Looking at the MA-plot for the shrunken log2 fold changes it is better compared to the aril vs. aril comparison. When removing the noice there are still proof of differences between the aril and the leaf. More genes has "gathered" close to the y=0 line but there are still a lot of significant genes that shows on differences between the tissues. 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/shrunken_MA-plot_al.png]]
+
+_Volcano plot_
+
+The volcano plot, again, says the same thing as the MA-plot more or less. I sat the cutoff for adjusted p-value to 0.1 here as well and the absolute value of the log2 fold change over 1 and there are many genes that meet this criteria. 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/volcano-plot_al.png]]
+
+
+_PCA plot_
+There is not very much to say about the PCA plot since I only had one replicate of the leaf. At least it is very clear to see that the groups are far from each other and that they easily can be separated by a line. Again the variance in PC1 is bigger than in PC2. The reason for the distance between the samples is the aril group could, again be due to variance between the samples. 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/PCA-plot_al.png]]
 
 _P-values_
-I had only 11 genes that had an adjusted p-value under 0.1 and only 1 gene that had an adjusted p-value under 0.05. The p-values (non-adjusted) below these limits were a lot more but I chose to continue with the adjusted p-values since it is to prefer. These small amount of genes that can be considered statistically significant, of course not, what I would have wished but since I have had some struggles with Maker2 I had not expected perfect results. 
-
-
-
+There were 447 genes with an adjusted p-value under 0.05 and 640 genes with its adjusted p-values under 0.1. 
 **Questions**
 
 
