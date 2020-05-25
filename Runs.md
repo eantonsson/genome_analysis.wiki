@@ -330,8 +330,11 @@ I had only 4 genes that had an adjusted p-value under 0.1 and these 4 genes' adj
 
 | log2 fold change | adjusted p-value | name | e-value |identity | accession number | 
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| 1514.68018214731  | 2.96886868477683e-05 | | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% |	XP_022736886.1 |
-| 145.770961701937  | 2.04638813454065e-05  | uncharacterized protein LOC111289839 isoform X1 [Durio zibethinus] | 2e-139 | 100.00% | XP_022736919.1 |
+| 1514.7  | 2.97e-05 | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% |	XP_022736886.1 |
+| 145.77  | 2.05e-05  | uncharacterized protein LOC111289839 isoform X1 [Durio zibethinus] | 2e-139 | 100.00% | XP_022736919.1 |
+| 706.07  | 1.84e-07 | elicitor-responsive protein 3-like [Durio zibethinus] | 3e-56 | 98.86% | XP_022738845.1 |
+| 1567.5  | 3.86e-07 | uncharacterized protein LOC111290962 [Durio zibethinus] | 4e-55 | 100.00% | XP_022738217.1 |
+
 
 ## Aril vs. leaf
 Overall this analysis gave much more interesting results. The reason for this could be that I did not use aril 1 in the comparison between the two cultivars and that the analysis would have been better with one more replicate. Though, I only used one replicate for the leaf (since there were not any else). It could also be that there actually is bigger differences between the aril and the leaf than between the arils of the different cultivars. That is actually what I would have expected. Since a leaf of the fruit is quite different from its aril. There are different shapes, different colors, different structures, they taste and smell different. So i is very likely that there are differences between the aril and the leaf, just as my analysis tells me. 
