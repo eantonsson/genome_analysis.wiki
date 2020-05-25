@@ -256,16 +256,20 @@ Maker2 is a structural annotation pipeline. It runs multiple gene callers and, b
 
 `Output: `
 **Comments and results**
-I really had some struggles with running maker. For the second run the genome.ann and genome.dna became empty. I tried running maker2zff with different threshold and also without filter with the -n flag but it all was without success. I looked through my generated files to make sure everything in the stage before has gone well and it looked like it had. I then decided to follow another pipeline, https://github.com/sujaikumar/assemblage/blob/master/README-annotation.md?fbclid=IwAR00K2kX40Ruluw4xSNOeyM8JonW0roGB15iWhBjmEANF0iNqgnFrqFhjY0, since I did not what else to do. 
+I really had some struggles with running maker. For the second run the genome.ann and genome.dna was empty. I tried running maker2zff with different threshold and also without filter with the -n flag but it all was without success. I looked through my generated files to make sure everything in the stage before has gone well and it looked like it had. I then decided to follow another pipeline, https://github.com/sujaikumar/assemblage/blob/master/README-annotation.md?fbclid=IwAR00K2kX40Ruluw4xSNOeyM8JonW0roGB15iWhBjmEANF0iNqgnFrqFhjY0, since I did not what else to do. 
 
+So I followed this pipeline and ran GeneMark, Augustus and maker again to train it but after the second run of maker I did not got empty results files. The gff3_merge script gave me an empty file as output. So I had tried a lot of different things to solve this problem and I read a lot about would could have been wrong but did not manage to find a solution. So, I decided to move on to the next step in my project using the output from my first maker run to be able to get some results at least. 
 
+I am aware that this probably will effect my final result but the most important thing is that I keep that in mind before when drawing conclusions. If I would do this again I would probably try to use another reference in maker and maybe run more quality assessments on the output from the steps before. 
 
 **Questions**
 - What types of features are detected by the software? Which ones are more reliable
 a priori?
+Maker2 is supposed to detect genes. 
 
 - How many features of each kind are detected in your contigs? Do you detect the
 same number of features as the authors? How do they differ?
+As mentioned, I did not detect any genes from the second maker run. From the 
 
 - Why is it more difficult to do the functional annotation in eukaryotic genomes?
 Eukaryotic genomes contains more repetitive sequences which makes annotation a bit more complicated. This also has to do with the fact that eukaryotes have to do with post transcriptional modifications and alternative splicing. 
@@ -281,7 +285,7 @@ softwares?
 ## 13_Htseq
 Htseq is a software for counting reads in features. 
 
-`Input:` The out from Star and the output from maker2. All tissue. 
+`Input:` The out from Star and the output from the first run in maker2. All tissues. 
 
 `Output: ` A count.txt file for each tissue. 
 
@@ -291,12 +295,16 @@ I thought that I could just as well run all tissues if I wanted to do multiple c
 The SRR6040095 count file is totally empty. I knew before that the quality of this file was not very good but I did not think it would effect the results this much. 
 
 **Questions**
+- What is the distribution of the counts per gene? Are most genes expressed? How
+many counts would indicate that a gene is expressed?
+The counts varies from 0 to maybe maximum 5000 but usually around 100-300. Most of the genes have a count that at least is below 10 and quite many have the count 0. When studying if the genes are expressed I will look at the values relative to each other. 
+
 
 ## 14_DeSeq2
 DeSeq2 is an R package. Its purpose is to estimate variance-mean dependence in count data and test for differential expression based on a model that uses the negative binomial distribution. 
 
 
-`Input:` Output from htseq. Only the tissues SRR6040094 SRR6040095 SRR6040096 SRR6040097 SRR6156066 SRR6156067 SRR6156069. 
+`Input:` Output from htseq. Only the tissues SRR6040094 SRR6040096 SRR6040097 SRR6156066 SRR6156067. 
 
 `Output: ` Different graphs and plots. 
 
@@ -328,13 +336,20 @@ I also ran a PCA on the samples. The plot if shown below. There is a high varian
 _P-values_
 I had only 4 genes that had an adjusted p-value under 0.1 and these 4 genes' adjusted p-values were also under 0.05. I chose to go with the adjusted p-values since it is to prefer. These small amount of genes that can be considered statistically significant are, of course not, what I would have wished but since I have had some struggles with Maker2 I had not expected perfect results. 
 
-| log2 fold change | adjusted p-value | name | e-value |identity | accession number | 
+_The genes_ 
+
+Below the BLAST hits for the genes with an adjusted p-value bellow 0.05 are presented. I have only chosen to show the top result, the hit with highest identity percent. 
+
+| Log2 fold change | Adjusted p-value | Name | E-value | Identity | Accession number | 
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | 1514.7  | 2.97e-05 | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% |	XP_022736886.1 |
 | 145.77  | 2.05e-05  | uncharacterized protein LOC111289839 isoform X1 [Durio zibethinus] | 2e-139 | 100.00% | XP_022736919.1 |
 | 706.07  | 1.84e-07 | elicitor-responsive protein 3-like [Durio zibethinus] | 3e-56 | 98.86% | XP_022738845.1 |
 | 1567.5  | 3.86e-07 | uncharacterized protein LOC111290962 [Durio zibethinus] | 4e-55 | 100.00% | XP_022738217.1 |
 
+What is fascinating is that all (even though there were only 4) genes that were statistically significant match best with a protein from the durian fruit. Two of the proteins are uncharacterized. Oleosin is a structural protein found in plants, which makes sense. The protein seems to be a part of stabilizing the plats organelles so the reason for the differences in the cultivars are a bit unclear. Maybe they use different types of stabilizing proteins. The elicitor-responsive protein seem to play a role in plant defense signaling so the reason why we find this gene seem reasonable. 
+
+All these genes seems to come from the article that I was supposed to remake. This is not surprising since I the raw data I used came from the article. 
 
 ## Aril vs. leaf
 Overall this analysis gave much more interesting results. The reason for this could be that I did not use aril 1 in the comparison between the two cultivars and that the analysis would have been better with one more replicate. Though, I only used one replicate for the leaf (since there were not any else). It could also be that there actually is bigger differences between the aril and the leaf than between the arils of the different cultivars. That is actually what I would have expected. Since a leaf of the fruit is quite different from its aril. There are different shapes, different colors, different structures, they taste and smell different. So i is very likely that there are differences between the aril and the leaf, just as my analysis tells me. 
@@ -354,7 +369,6 @@ The volcano plot, again, says the same thing as the MA-plot more or less. I sat 
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/volcano-plot_al.png]]
 
-
 _PCA plot_
 There is not very much to say about the PCA plot since I only had one replicate of the leaf. At least it is very clear to see that the groups are far from each other and that they easily can be separated by a line. Again the variance in PC1 is bigger than in PC2. The reason for the distance between the samples is the aril group could, again be due to variance between the samples. 
 
@@ -363,15 +377,35 @@ There is not very much to say about the PCA plot since I only had one replicate 
 _P-values_
 There were 447 genes with an adjusted p-value under 0.05 and 640 genes with its adjusted p-values under 0.1. 
 
+_The genes_ 
+The same things as in the aril vs. aril analysis has been done here but since there were a lot more significant genes 
+
+| Log2 fold change | Adjusted p-value | Name | E-value | Identity | Accession number | 
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| 1514.7  | 2.97e-05 | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% |	XP_022736886.1 |
+| 145.77  | 2.05e-05  | uncharacterized protein LOC111289839 isoform X1 [Durio zibethinus] | 2e-139 | 100.00% | XP_022736919.1 |
+| 706.07  | 1.84e-07 | elicitor-responsive protein 3-like [Durio zibethinus] | 3e-56 | 98.86% | XP_022738845.1 |
+| 1567.5  | 3.86e-07 | uncharacterized protein LOC111290962 [Durio zibethinus] | 4e-55 | 100.00% | XP_022738217.1 |
+
 **Questions**
 - If your expression results differ from those in the published article, why could it be?
+
 - How do the different samples and replicates cluster together?
+This can be seen in the PCA-plot above. 
+
 - What effect and implications has the p-value selection in the expression results?
+The p-value has to do with statistical significance. It is the probability of obtaining a result at least as extreme as the result that you actually obtained. It is important to have p-value or other statistical measures in mind before drawing biological conclusions. 
+
 - What is the q-value and how does it differ from the p-value? Which one should you
 use to determine if the result is statistically significant?
+The q-value is the adjusted p-value. Q-values has been adjusted for the false discovery rate. P-value, on the other hand, means probability of a false positive on a single test. I chose to use q-value to decide on my results significance since it tend to be better for a lot of smaller samples, which this project had (along with many other genomics projects). 
+
 - Do you need a normalization step? What would you normalize against? Does
 DESeq do it?
+DESeq does the normalization step for you. It calculates geometric mean for each gene in all samples and then divides the count for each gene in each sample with this mean. 
+
 - What would you do to increase the statistical power of your expression analysis?
+I could have used more replicates. I could have done the trimming of SRR6040095 again with other setting so that I could use one more aril sample (at least for the aril to aril comparison). It would also have been good to have one more leaf sample in my aril vs. leaf analysis. 
 
 ## 15_MUMmerplot
 I chose to run one more quality assessment of my genome assembly outputed from Pilon. This time I did it using MUMmerplot. 
