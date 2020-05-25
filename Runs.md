@@ -309,7 +309,7 @@ The red dots in the plot is the genes that has an adjusted p-value below 0.1. Th
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/MA-plot.png]]
 
 _PCA plot_
-I also ran a PCA on the samples. The plot if shown below. 
+I also ran a PCA on the samples. The plot if shown below. I have a high variance for group 1 (Musang King). Ideally the different groups would be close to each other, which is not the case here. It is hard to say what the reason for this is. I went back to the analysis of the different samples (SRR6040092 and SRR6040097) earlier in my project. 
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/PCA-plot.png]]
 
