@@ -329,7 +329,7 @@ _P-values_
 I had only 4 genes that had an adjusted p-value under 0.1 and these 4 genes' adjusted p-values were also under 0.05. I chose to go with the adjusted p-values since it is to prefer. These small amount of genes that can be considered statistically significant are, of course not, what I would have wished but since I have had some struggles with Maker2 I had not expected perfect results. 
 
 | log2 fold change | adjusted p-value | name | e-value |identity | accession number | 
-| ------------- | ------------- |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | 1514.68018214731  | 2.96886868477683e-05 | | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% |	XP_022736886.1 |
 | 145.770961701937  | 2.04638813454065e-05  | uncharacterized protein LOC111289839 isoform X1 [Durio zibethinus] | 2e-139 | 100.00% | XP_022736919.1 |
 
