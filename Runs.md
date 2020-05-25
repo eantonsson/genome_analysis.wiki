@@ -308,10 +308,21 @@ The red dots in the plot is the genes that has an adjusted p-value below 0.1. Th
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/MA-plot.png]]
 
+_Volcano plot_
+I also chose to do a volcano plot, shown below. The green dots are the genes that have adjusted p-value under 0.1 and log2fold change over 1 or under -1. This is quite similar to the MA-plot but I wanted to visualize it in yet another way. The x-axis is the log2fold change and the y-axis shows the p-value. 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/volcano-plot.png]]
+
 _PCA plot_
-I also ran a PCA on the samples. The plot if shown below. I have a high variance for group 1 (Musang King). Ideally the different groups would be close to each other, which is not the case here. It is hard to say what the reason for this is. I went back to the analysis of the different samples (SRR6040092 and SRR6040097) earlier in my project. 
+I also ran a PCA on the samples. The plot if shown below. I have a high variance for group 1 (Musang King). Ideally the different groups would be close to each other, which is not the case here. It is hard to say what the reason for this is. I went back to the analysis of the different samples (SRR6040092 and SRR6040097) earlier in my project. Both of these samples had pretty good quality from the beginning so it might have been due other factors in the recent analysis. The two groups can, though, be separated by a straight line so there could just be variation within the arils that causes this. 
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/PCA-plot.png]]
+
+
+_P-values_
+I had only 11 genes that had an adjusted p-value under 0.1 and only 1 gene that had an adjusted p-value under 0.05. The p-values (non-adjusted) below these limits were a lot more but I chose to continue with the adjusted p-values since it is to prefer. These small amount of genes that can be considered statistically significant, of course not, what I would have wished but since I have had some struggles with Maker2 I had not expected perfect results. 
+
+
 
 **Questions**
 
