@@ -1,5 +1,6 @@
 I have chosen to work with scaffold 6. 
 
+Bellow I have written about every analysis I have done, its input and output, some information about the software and some comments. I have also answered the questions that were relevant. Some general questions were the same for different software so if the answer was the same they have only been answered once. 
 
 ## 1_Canu
 DNA assembly. Canu is specialized on PacBio reads. Canu does correction, trimming and assembly. In the assembly phase Canu orders the reads into contigs, generate consensus sequences and graphs of alternate paths. 
@@ -257,6 +258,8 @@ Maker2 is a structural annotation pipeline. It runs multiple gene callers and, b
 **Comments and results**
 I really had some struggles with running maker. For the second run the genome.ann and genome.dna became empty. I tried running maker2zff with different threshold and also without filter with the -n flag but it all was without success. I looked through my generated files to make sure everything in the stage before has gone well and it looked like it had. I then decided to follow another pipeline, https://github.com/sujaikumar/assemblage/blob/master/README-annotation.md?fbclid=IwAR00K2kX40Ruluw4xSNOeyM8JonW0roGB15iWhBjmEANF0iNqgnFrqFhjY0, since I did not what else to do. 
 
+
+
 **Questions**
 - What types of features are detected by the software? Which ones are more reliable
 a priori?
@@ -325,6 +328,11 @@ I also ran a PCA on the samples. The plot if shown below. There is a high varian
 _P-values_
 I had only 4 genes that had an adjusted p-value under 0.1 and these 4 genes' adjusted p-values were also under 0.05. I chose to go with the adjusted p-values since it is to prefer. These small amount of genes that can be considered statistically significant are, of course not, what I would have wished but since I have had some struggles with Maker2 I had not expected perfect results. 
 
+| log2 fold change | adjusted p-value | name | e-value |identity | accession number | 
+| ------------- | ------------- |
+| 1514.68018214731  | 2.96886868477683e-05 | | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% |	XP_022736886.1 |
+| SRR6040093  | 89.33%  | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% |	XP_022736886.1
+
 ## Aril vs. leaf
 Overall this analysis gave much more interesting results. The reason for this could be that I did not use aril 1 in the comparison between the two cultivars and that the analysis would have been better with one more replicate. Though, I only used one replicate for the leaf (since there were not any else). It could also be that there actually is bigger differences between the aril and the leaf than between the arils of the different cultivars. That is actually what I would have expected. Since a leaf of the fruit is quite different from its aril. There are different shapes, different colors, different structures, they taste and smell different. So i is very likely that there are differences between the aril and the leaf, just as my analysis tells me. 
 
@@ -351,8 +359,16 @@ There is not very much to say about the PCA plot since I only had one replicate 
 
 _P-values_
 There were 447 genes with an adjusted p-value under 0.05 and 640 genes with its adjusted p-values under 0.1. 
-**Questions**
 
+**Questions**
+- If your expression results differ from those in the published article, why could it be?
+- How do the different samples and replicates cluster together?
+- What effect and implications has the p-value selection in the expression results?
+- What is the q-value and how does it differ from the p-value? Which one should you
+use to determine if the result is statistically significant?
+- Do you need a normalization step? What would you normalize against? Does
+DESeq do it?
+- What would you do to increase the statistical power of your expression analysis?
 
 ## 15_MUMmerplot
 I chose to run one more quality assessment of my genome assembly outputed from Pilon. This time I did it using MUMmerplot. 
