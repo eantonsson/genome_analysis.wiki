@@ -104,7 +104,7 @@ Probably my assembly is a bit worse then the reference. I think that my assembly
 ## 6_Quast_Pilon
 The same analysis was done after the correction with Pilon do show is the correction has been efficient.
  
-`Input:` Referense genome of scaffold + output contigs fasta file from Pilon. 
+`Input:` Referense genome of scaffold 6 + output contigs fasta file from Pilon. 
 
 `Output:` Report in different formats, for example html. 
 
@@ -302,8 +302,16 @@ I expected that the results could be a bit weird since for example the sample SR
 
 
 _MA-plot_
-The y-axis shows log fold change (A) and the x-axis shows log of the mean of expression counts (M).
+The y-axis shows log fold change (A) and the x-axis shows log of the mean of expression counts (M). If there wasn't any difference between the two cultivars all the dots would be at y=0 (since log(1)=0). If the gene was upregulated it would have a positive y-value and the opposite if it was downregulated.  As you can see in my plot (seen bellow) some genes seems to be the same in both Musang King and Monthong but I would say it is not the majority. A lot of genes differ. It is hard to say if this is due to the sample preparation or (more likely) the analysis steps I have performed or if it is an actual different between the cultivars. I think one could guess that there, at least, is some differences in the different aril since we see a lot of dots that is not on 0. 
 
+The red dots in the plot is the genes that has an adjusted p-value below 0.1. There are not that many, which is not very good, but they seem to be far from y=0 which is another (more reliable) proof that there are differences between the cultivars. 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/MA-plot.png]]
+
+_PCA plot_
+I also ran a PCA on the samples. The plot if shown below. 
+
+[[https://github.com/eantonsson/genome_analysis/blob/master/images/PCA-plot.png]]
 
 **Questions**
 
