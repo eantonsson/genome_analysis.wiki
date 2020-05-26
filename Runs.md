@@ -371,8 +371,7 @@ DeSeq2 is an R package. Its purpose is to estimate variance-mean dependence in c
 
 `Output: ` Different graphs and plots. 
 
-**Comments and results**
-When 
+**Comments and results** 
 
 ### Aril vs aril
 I wanted to compare aril 1, 2 and 3 in both the cultivars but since the count file from SRR6040095 (aril 1) was totally empty I could not use this. Therefore I also chose to remove the aril 1 from the Monthong. I chose to compare the different cultivars to be able make some comparisons to the article and also because the goal of this project was to learn more the Durian fruit I and I thought that analyzing the aril would be the most interesting.
