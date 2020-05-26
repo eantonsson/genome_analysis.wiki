@@ -368,12 +368,12 @@ _The genes_
 
 Below the BLAST hits for the genes with an adjusted p-value bellow 0.05 are presented. I have only chosen to show the top result, the hit with highest identity percent. 
 
-| Log2 fold change | Adjusted p-value | Name | E-value | Identity | Accession number | 
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| -7.806  | 2.97e-05 | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% |	XP_022736886.1 |
-| -9.720  | 2.05e-05  | uncharacterized protein LOC111289839 isoform X1 [Durio zibethinus] | 2e-139 | 100.00% | XP_022736919.1 |
-| -12.00 | 1.84e-07 | elicitor-responsive protein 3-like [Durio zibethinus] | 3e-56 | 98.86% | XP_022738845.1 |
-| 11.55 | 3.86e-07 | uncharacterized protein LOC111290962 [Durio zibethinus] | 4e-55 | 100.00% | XP_022738217.1 |
+| Log2 fold change | Adjusted p-value | Name | E-value | Identity | Accession number | Maker name |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| -7.806  | 2.97e-05 | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% | XP_022736886.1 | tig00000098-gene-4.44 |
+| -9.720  | 2.05e-05  | uncharacterized protein LOC111289839 isoform X1 [Durio zibethinus] | 2e-139 | 100.00% | XP_022736919.1 | tig00000325-gene-0.31 |
+| -12.00 | 1.84e-07 | elicitor-responsive protein 3-like [Durio zibethinus] | 3e-56 | 98.86% | XP_022738845.1 | tig00002557-gene-2.1 |
+| 11.55 | 3.86e-07 | uncharacterized protein LOC111290962 [Durio zibethinus] | 4e-55 | 100.00% | XP_022738217.1 | tig00002572-gene-3.34 |
 
 What is fascinating is that all (even though there were only 4) genes that were statistically significant match best with a protein from the durian fruit. Two of the proteins are uncharacterized. Oleosin is a structural protein found in plants, which makes sense. The protein seems to be a part of stabilizing the plats organelles so the reason for the differences in the cultivars are a bit unclear. Maybe they use different types of stabilizing proteins. The elicitor-responsive protein seem to play a role in plant defense signaling so the reason why we find this gene seem reasonable. 
 
@@ -410,9 +410,9 @@ The same things as in the aril vs. aril analysis has been done here but since th
 
 | Log2 fold change | Adjusted p-value | Name | E-value | Identity | Accession number | Maker name |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| 9.94  | 2.89e-05 | UDP-Glycosyltransferase superfamily protein [Theobroma cacao] |2e-52 | 67.39% | EOY22033.1 | maker-tig00000165 |
-| 9.60  | 6.75e-05  | abscisic acid 8'-hydroxylase 1-like [Durio zibethinus] | 0.0 | 100.00% | XP_022738135.1 | maker-tig00000191 | 
-| 9.47 | 1.70e-08 | uncharacterized protein PAM68-like [Durio zibethinus] | 7e-129 | 100.00% | XP_022737583.1 | maker-tig00000035 |
+| 9.94  | 2.89e-05 | UDP-Glycosyltransferase superfamily protein [Theobroma cacao] |2e-52 | 67.39% | EOY22033.1 | maker-tig00000165-gene-4.27 |
+| 9.60  | 6.75e-05  | abscisic acid 8'-hydroxylase 1-like [Durio zibethinus] | 0.0 | 100.00% | XP_022738135.1 | maker-tig00000191-gene-3.52 | 
+| 9.47 | 1.70e-08 | uncharacterized protein PAM68-like [Durio zibethinus] | 7e-129 | 100.00% | XP_022737583.1 | maker-tig00000035-gene-5.31 |
 | -16.7 | 1.84e-09 | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% | XP_022736886.1 | tig00000098-gene-4.44 |
 | -14.6 | 4.77e-07 | elicitor-responsive protein 3-like [Durio zibethinus] | 3e-56 | 98.86% | XP_022738845.1 | tig00002557-gene-2.1 |
 | -14.1 | 5.38e-07 | hypothetical protein CCACVL1_13331 [Corchorus capsularis] | 6e-24 | 72.60% | OMO79894.1 | tig00000219-gene-4.54 |
