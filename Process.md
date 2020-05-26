@@ -19,4 +19,6 @@ I was wondering what all the different transcriptome files were so I read about 
 
 **22 of may** - The rerunning did not work. I now have started working with another pipeline. I have run GeneMark and now I am running Augustus. I have also prepped for HTSeq and DeSeq2. I have also worked a lot on writing on my wiki as I have been waiting to get help. Now I am hoping that this will work and that I have gotten results. 
 
-**26 of may** - The last days I have followed another pipeline but met the same problems there. After a lot of searching for the cause of the problem I finally decided to move on with the output from the first maker run, without further training. I then performed the last steps (HTseq and DeSeq). I have found some genes that I am currently BLASTing. I am also working on finishing the wiki. 
+**25 of may** - The last days I have followed another pipeline but met the same problems there. After a lot of searching for the cause of the problem I finally decided to move on with the output from the first maker run, without further training. I then performed the last steps (HTseq and DeSeq). I have found some genes that I am currently BLASTing. I am also working on finishing the wiki. 
+
+**26 of may** - I have now finished the wiki and made the last conclusions from my results. 
