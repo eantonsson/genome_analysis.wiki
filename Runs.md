@@ -26,27 +26,34 @@ Canu gives a report as an output, this report includes information about the tri
 Correction, trimming and untigging are the main steps that generate output in Canu. 
 
 - How many contigs do you expect? How many do you obtain?
+
 I expected as many contigs as they got in the article (which was one) but I realised, of course, that there could be variations. I received 981 contigs from my run. 
 
 - What is the difference between a ‘contig’ and a ‘unitig’?
+
 The difference between a contig and a unitig. A contig consists of a set of reads that overlap creating a consensus region and a layout including all the reads leaving no gaps. A contig consists of one or more unitigs. A unitig is a special kind of contig. Ideally it is fully consistent with all the data but it can just be consistent with most of the data. 
 
 - What is the difference between a ‘contig’ and a ‘scaffold’?
+
 The difference between a contig and a scaffold. Scaffolds is built up of contigs and gaps so the scaffolds are longer. A scaffold has put the contigs in the right order (as well as including gaps) creating a longer sequence. 
 
 - What are the k-mers? What k-mer(s) should you use? What are the problems and
 benefits of choosing a small kmer? And a big k-mer?
+
 K-mers are subsequences with length k. The length of the k-mers you use will affect the assembly. The ideal length depends on the read length and depth and on the sequence compelxity. Long k-mers are good for higher read depths. The consequence if you use too long k-mers is that the low read depths will not get assembled at all since there will not be enough present to find the overlap. If the k-mers are too short there is a risk that things gets joined together even tough they should not. A good thing could be to try different lengths and see what gives the best result. 
 
 - Some assemblers can include a read-correction step before doing the assembly.
 What is this step doing?
+
 The read-correction step does, as it sound, a correction before the assembly. Canu looks for high error overlaps and generates corrected sequences. 
 
 - How different do different assemblers perform for the same data?
+
 The results could be quite different given that they use different algorithms.
 
 - Can you see any other letter appart from AGTC in your assembly? If so, what are
 those?
+
 I can only see AGTC in my assembly. 
 
 ## 2_FastQC Illumina
