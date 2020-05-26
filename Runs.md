@@ -67,17 +67,21 @@ FastQC does quality controls check. This step is important for becoming aware of
 
 **Questions**
 - What is the structure of a FASTQ file?
+
 A fastq file starts with @ and is followed by a sequence identifier. The next line contains the raw sequence. The third line starts with a '+' and is (optionally) followed by the same sequence identifier. The fourth line contains one character for each letter in the sequence and encodes the quality values. 
 
 - How is the quality of the data stored in the FASTQ files? How are paired reads
 identified?
+
 As mentioned the quality of the data is stored as a character for each letter in the sequence. Paired end reads are often provided as two fastq files so you should in that case have two files (for example R1.fastq and R2.fastq). In the ID on the first row (starting with @) you should also see information about the pair. As I can see in my output I have SRR6058604_scaffold_06.1P_fastqc.* and SRR6058604_scaffold_06.2P_fastqc.*
 
 - How is the quality of your data?
+
 Over all my data seems to be quite good. Starting with the "base per sequence quality" the whole graph is in the green area. The "per sequence GC content" shows that there is no contamination in the sample since there is only one peak. Something that I can see is that the content T and A is higher than the content of G and C and FastQC gives me a warning about this.  I also get a warning about the sequence length distribution saying all sequences are not the same length. 
 
 - What can generate the issues you observe in your data? Can these cause any
 problems during subsequent analyses?
+
 Some libraries create these biases automatically since they use random hexamers as primers. Since I also see the same GC content in the paper I do not think it will affect the rest of the analysis. 
 
 ## 3_BWA
@@ -92,10 +96,13 @@ The BWA software does not output any information about the run, other than the r
 
 **Questions**
 _Samtools_
+
 - What is the structure of a SAM file, and how does it relate to a BAM file?
+
 A SAM file is in tab-delimited text format. It has a header section (this is optimal) and an alignment section. Only the header section starts with an @. The alignment lines has 11 fields with information about the alignment, for example mapping position, template length and read quality. There is also a variable number of optional lines with information specific for the aligner. BAM is the compressed binary version of SAM and cannot really be interpreted by humans. 
 
 - What is the structure of vcf and bcf files?
+
 VCF is a text file. It is the standard for storing variant data. VCF contains lines of meta-data and a header line apart from the data lines. The data lines contains information about a position in the genome. BCF is the binary version of VCF (a bit like BAM and SAM), it contain the same information.
 
 ## 4_Pilon
@@ -127,9 +134,11 @@ A quite big difference between my assembly and the reference genome is the total
 **Questions**
 - How does your assembly compare with the reference assembly? What can have
 caused the differences?
+
 I have written about this above. 
 
 - Why do you think your assembly is better/worse than the public one? 
+
 Probably my assembly is a bit worse then the reference. I think that my assembly could be a bit better if I laid some time on optimizing the settings for my run. No I just went with the basic settings, more or less, since I am not very experienced yet. I could do some more research and try to use more of the things that Canu can offer. But I think that my assembly is good enough for being able to do my project.  
 
 ## 6_Quast_Pilon
@@ -152,15 +161,18 @@ The length of the assembly is now 37 518 283 base pairs, in other words it has n
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the
 quality of your assembly? Which measure is the best to summarize the quality of
 the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+
 The N50 value is the contig length such that, using equal or longer contigs, sum up to 50% of the bases in the assembly. A high N50 means long contigs and few contigs and we want that. As an example a genome with a lot repetitive parts or reads with low quality would generate a low N50 value. It could also be for example N90 with the same logic. The N* measurement is not ideal though, the NG* value also takes the length related to the real genome (reference genome) length into account. Comparing N* values between two genomes with different genome size is not really useful.  
 
 - How does your assembly compare with the reference assembly? What can have
 caused the differences?
+
 The GC content of the reference is 30.98 % and this exact percentage is reached after Pilon (the GC content was 30.97% before Pilon). The image bellow shows the graph of GC content. The red line is my assembly and the dotted black is the reference. 
 
 [[https://github.com/eantonsson/genome_analysis/blob/master/images/quast.png]]
 
 - Why do you think your assembly is better/worse than the public one?
+
 Just as mentioned in the 5_Quast_DNA section I think my is worse. I could do some more optimization when running the software to find the options that is best fitted. 
 
 ## 7_Trimmomatic
@@ -175,15 +187,19 @@ I only used LEADING and not TRAILING and SLIDINGWINDOW. This, of course, could h
 
 **Questions**
 - How many reads have been discarded after trimming?
+
 0.00 % were discarded in the trimming. 
 
 - How can this affect your future analyses and results?
+
 This is probably much too few. In the next step, which is the alignment, the reads will not just be mapped to the genome if they are incorrect. I will then only use one sequence for the annotation and then only two for the differential expression. So this will not effect that much more. 
 
 - How is the quality of your data after trimming?
+
 The quality is not very good. Much has not happened which makes sense since no reads were discarded. Looking at the "per base sequence quality" one can see that the quality of the bases is good at the beginning of the sequence but that it is on the red fields in the end of the sequence, which means that is poor quality. The graph over GC content shows at least two peaks whereas the reference assembly only has one. This makes it look like some kind of contamination.
 
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+
 LEADING: It cuts bases off the start of the read. 
 TRAILING: It cuts bases off the end of the read. 
 Both these options works with a threshold for quality. 
@@ -201,6 +217,7 @@ To assess the quality of the raw RNA seq data I used FastQC.
 
 **Questions**
 - How is the quality of your data?
+
 Over all the quality is quite good. All the tissues also show similar results, there is not really any tissue that stands out except for the RNA read data that I trimmed myself, SRR6040095. I have written about this in the section 7_Trimmomatic. All the other tissued has their "per base sequence quality"-graphs on the green area, which is good. The tissues SRR6156066, SRR6156069 and SRR6040094 fail or get warnings on the "per sequence GC content", the other tissues pass. 
 
 The images bellow show examples how the different per base sequence quality-plots looked like. The first one is SRR6040092 and the second is SRR6040095. It is a clear difference and, as mentioned in 7_Trimmomatic, the quality of SRR6040095 decreases at the end. 
@@ -221,7 +238,8 @@ Here is another set of images. These show the per sequence GC content-graphs fro
 
 - What can generate the issues you observe in your data? Can these cause any
 problems during subsequent analyses?
-Since I will not move on with every tissue the most important step will be to choose the a good tissue to proceed with. I could for example try to avoid SRR6156066, SRR6156069 or SRR6040094. I think this is the best way to avoid problems in further analysis but it is hard to say at this stage. If I have to choose some of these tissues it could effect the result but the most important thing is to have this in mind before drawing biological conclusions. Problems that can occur is for example that it cannot map to the genome and therefore not fins any genes. This will also output 0 counts in HTSeq and it is then not possible to do a differential expression analysis on that sample. 
+
+Since I will not move on with every tissue the most important step will be to choose the a good tissue to proceed with. I could for example try to avoid SRR6156066, SRR6156069 or SRR6040094. I think this is the best way to avoid problems in further analysis but it is hard to say at this stage. If I have to choose some of these tissues it could effect the result but the most important thing is to have this in mind before drawing biological conclusions. Problems that can occur is for example that it cannot map to the genome and therefore not find any genes. This will also output 0 counts in HTSeq and it is then not possible to do a differential expression analysis on that sample. 
 
 ## 9_fastQC_untrimmed
 To be able to compare if the trimming had increased the quality of the RNA data (from SRR6040095, Musang King aril 1) I used FastQC to asses the quality on the raw data. 
@@ -231,7 +249,7 @@ To be able to compare if the trimming had increased the quality of the RNA data 
 `Output: `Report in html format containing graphs and tables.  
 
 **Comments and results**
-I looked at the results from the raw data and compared it to the trimmed data. Overall it did not look very good. The "per sequence quality score", though, was good even before the trimming was done. The GC content was as bad both before and after. The 
+I looked at the results from the raw data and compared it to the trimmed data. Overall it did not look very good. The "per sequence quality score", though, was good even before the trimming was done. The GC content was as bad both before and after and so were "per base sequence quality". I have written more about this under the section 7_Trimmomatic. 
 
 ## 10_star
 Star was used to map RNA-seq reads using the genome assembly as a reference. It was used instead of Tophat, which was first planned. Star will map the reads to the genome. 
@@ -246,6 +264,7 @@ Star outputs Log.final.out files that summarize mapping statistics from the job.
 **Questions**
 - What percentage of your reads map back to your contigs? Why do you think that
 is?
+
 Bellow is a table with the percentage of mapped reads for each of the different tissues. 
 
 | Tissue  | Uniquely mapped reads % |
@@ -275,6 +294,7 @@ Bellow the number of unmapped reads for each tissue are presented. The reads hav
 | SRR6156069  | 27713  |
 
 - Do you see big differences between replicates?
+
 The major difference is the SRR6040095 tissue, the tissue that I trimmed myself. This tissue got the value zero on all the output statistics. This is another proof of the fact that the trimming was done poorly. 
 
 ## 11_Trinity
@@ -305,20 +325,25 @@ I am aware that this probably will effect my final result but the most important
 **Questions**
 - What types of features are detected by the software? Which ones are more reliable
 a priori?
+
 Maker2 is supposed to detect genes. 
 
 - How many features of each kind are detected in your contigs? Do you detect the
 same number of features as the authors? How do they differ?
+
 As mentioned, I did not detect any genes from the second maker run. From the 
 
 - Why is it more difficult to do the functional annotation in eukaryotic genomes?
+
 Eukaryotic genomes contains more repetitive sequences which makes annotation a bit more complicated. This also has to do with the fact that eukaryotes have to do with post transcriptional modifications and alternative splicing. 
 
 - How can you evaluate the quality of the obtained functional annotation?
+
 One can map it back to the genome and see how that looks. 
 
 - How comparable are the results obtained from two different structural annotation
 softwares?
+
 It is not totally comparable since different softwares works differently but it can be good to use multiple softwares be able to evaluate the results by comparing them to each other. 
 
 ## 13_Htseq
@@ -336,6 +361,7 @@ The SRR6040095 count file is totally empty. I knew before that the quality of th
 **Questions**
 - What is the distribution of the counts per gene? Are most genes expressed? How
 many counts would indicate that a gene is expressed?
+
 The counts varies from 0 to maybe maximum 5000 but usually around 100-300. Most of the genes have a count that at least is below 10 and quite many have the count 0. When studying if the genes are expressed I will look at the values relative to each other. 
 
 ## 14_DeSeq2
@@ -446,27 +472,34 @@ An uncharacterized PAM68-like protein from the Durian itself is also found. PAM6
 
 **Questions**
 - If your expression results differ from those in the published article, why could it be?
+
 I have written about the differences and similarities. The fact that there is differences between my and the article's results is expected. We have not used the same softwares and not the same settings and options. They are probably also more experienced in the field than I am so of course experience has to be taken into account.
 
 - How do the different samples and replicates cluster together?
+
 This can be seen in the PCA-plot above. 
 
 - How many genes are annotated as ‘hypothetical protein’? Why is that so? How
 would you tackle that problem?
+
 One of the proteins I have BLASTed was called "hypothetical protein". This is a protein who has not been experimentally proved that it is expressed in vivo but who's existence has been predicted.   
 
 - What effect and implications has the p-value selection in the expression results?
+
 The p-value has to do with statistical significance. It is the probability of obtaining a result at least as extreme as the result that you actually obtained. It is important to have p-value or other statistical measures in mind before drawing biological conclusions. 
 
 - What is the q-value and how does it differ from the p-value? Which one should you
 use to determine if the result is statistically significant?
+
 The q-value is the adjusted p-value. Q-values has been adjusted for the false discovery rate. P-value, on the other hand, means probability of a false positive on a single test. I chose to use q-value to decide on my results significance since it tend to be better for a lot of smaller samples, which this project had (along with many other genomics projects). 
 
 - Do you need a normalization step? What would you normalize against? Does
 DESeq do it?
+
 DESeq does the normalization step for you. It calculates geometric mean for each gene in all samples and then divides the count for each gene in each sample with this mean. 
 
 - What would you do to increase the statistical power of your expression analysis?
+
 I could have used more replicates. I could have done the trimming of SRR6040095 again with other setting so that I could use one more aril sample (at least for the aril to aril comparison). It would also have been good to have one more leaf sample in my aril vs. leaf analysis. 
 
 ## 15_MUMmerplot
