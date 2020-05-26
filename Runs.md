@@ -413,7 +413,6 @@ The same things as in the aril vs. aril analysis has been done here but since th
 | 9.94  | 2.89e-05 | UDP-Glycosyltransferase superfamily protein [Theobroma cacao] |2e-52 | 67.39% | EOY22033.1 | maker-tig00000165 |
 | 9.60  | 6.75e-05  | abscisic acid 8'-hydroxylase 1-like [Durio zibethinus] | 0.0 | 100.00% | XP_022738135.1 | maker-tig00000191 | 
 | 9.47 | 1.70e-08 | uncharacterized protein PAM68-like [Durio zibethinus] | 7e-129 | 100.00% | XP_022737583.1 | maker-tig00000035 |
-
 | -16.7 | 1.84e-09 | oleosin 1-like [Durio zibethinus] | 1e-72 | 100.00% | XP_022736886.1 | tig00000098-gene-4.44 |
 | -14.6 | 4.77e-07 | elicitor-responsive protein 3-like [Durio zibethinus] | 3e-56 | 98.86% | XP_022738845.1 | tig00002557-gene-2.1 |
 | -14.1 | 5.38e-07 | hypothetical protein CCACVL1_13331 [Corchorus capsularis] | 6e-24 | 72.60% | OMO79894.1 | tig00000219-gene-4.54 |
