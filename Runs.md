@@ -332,13 +332,17 @@ The counts varies from 0 to maybe maximum 5000 but usually around 100-300. Most 
 ## 14_DeSeq2
 DeSeq2 is an R package. Its purpose is to estimate variance-mean dependence in count data and test for differential expression based on a model that uses the negative binomial distribution. 
 
-`Input:` Output from htseq. Only the tissues SRR6040094 SRR6040096 SRR6040097 SRR6156066 SRR6156067. 
+`Input:` Output from htseq. Only the tissues SRR6040092 SRR6040094 SRR6040096 SRR6040097 SRR6156066 SRR6156067. 
 
 `Output: ` Different graphs and plots. 
 
 **Comments and results**
+When 
+
 ## Aril vs aril
-I expected that the results could be a bit weird since for example the sample SRR6040095 had not been trimmed that well. But I though that I still wanted it to be a part of the analysis, I wanted to compare aril 1, 2 and 3 in both the cultivars. I chose to compare the different cultivars to be able make some comparisons to the article and also because the goal of this project was to learn more the Durian fruit I and I thought that analyzing the aril would be the most interesting.  
+I wanted to compare aril 1, 2 and 3 in both the cultivars but since the count file from SRR6040095 (aril 1) was totally empty I could not use this. Therefore I also chose to remove the aril 1 from the Monthong. I chose to compare the different cultivars to be able make some comparisons to the article and also because the goal of this project was to learn more the Durian fruit I and I thought that analyzing the aril would be the most interesting.
+
+If I would do this again I would try to include SRR6156069 as well to see if these results were better. 
 
 _MA-plot_
 The y-axis shows log fold change (A) and the x-axis shows log of the mean of expression counts (M). If there wasn't any difference between the two cultivars all the dots would be at y=0 (since log(1)=0). If the gene was upregulated it would have a positive y-value and the opposite if it was downregulated.  As you can see in my plot (seen bellow) some genes seems to be the same in both Musang King and Monthong but I would say it is not the majority. A lot of genes differ. It is hard to say if this is due to the sample preparation or (more likely) the analysis steps I have performed or if it is an actual different between the cultivars. I think one could guess that there, at least, is some differences in the different aril since we see a lot of dots that is not on 0. 
@@ -380,6 +384,8 @@ What is fascinating is that all (even though there were only 4) genes that were 
 All these genes seems to come from the article that I was supposed to remake. This is not surprising since I the raw data I used came from the article. 
 
 ## Aril vs. leaf
+I also chose to do one more differential expression analysis. The second time between the aril (SRR6040094 and SRR6040097) and the leaf (SRR6040092) within the Musang King cultivar. I was hoping to find genes that were unique for the aril and maybe gave the fruit its distinctive character. For example, I thought, a gene that is a part of generating a very strong smell would be upregulated in the aril but not in the leaf. 
+
 Overall this analysis gave much more interesting results. The reason for this could be that I did not use aril 1 in the comparison between the two cultivars and that the analysis would have been better with one more replicate. Though, I only used one replicate for the leaf (since there were not any else). It could also be that there actually is bigger differences between the aril and the leaf than between the arils of the different cultivars. That is actually what I would have expected. Since a leaf of the fruit is quite different from its aril. There are different shapes, different colors, different structures, they taste and smell different. So i is very likely that there are differences between the aril and the leaf, just as my analysis tells me. 
 
 _MA-plot_
@@ -417,11 +423,24 @@ The same things as in the aril vs. aril analysis has been done here but since th
 | -14.6 | 4.77e-07 | elicitor-responsive protein 3-like [Durio zibethinus] | 3e-56 | 98.86% | XP_022738845.1 | tig00002557-gene-2.1 |
 | -14.1 | 5.38e-07 | hypothetical protein CCACVL1_13331 [Corchorus capsularis] | 6e-24 | 72.60% | OMO79894.1 | tig00000219-gene-4.54 |
 
+Some of the proteins are the same as in the comparison between the aril in the two cultivars. These are the oleosin and elicitor-responsive protein. I would say that it is reasonable that I found these genes here aswell. Say, for example, that Oleosin is highly expressed in the Musang king aril and maybe is a part of creating a structure that is specific for the cultivar and that is only found in the aril (not the leaf, since the structure of leaves and arils often are different). That could actually be the case. 
+
+One protein is from the Cacao plant, which is a closely related species to Durian so finding it here is expected. I could be that this protein has the same function in Durian as in Cacao and also looks almost the same in both species (it only has the sequence identity 67% so it is not totally the same but it could have changed when evolving in different species). This protein is UDP-Glycosyltransferase superfamily protein. I found an article (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4809296/) that says that UDP-glycosyltransferases were found to be a part of the of the in vitro biosynthesis of astringent taste compounds in tea plants. So, say this protein is involved in the pathway that gives Cacao its taste it could just as well be the case for Durian. The taste in the Durian fruit is very sharp and I am assuming that it is not the same in the leaf. Therefore it makes sense that we see differences in expression here. 
+
+The paper that I am basing my project on (The draft genome of tropical fruit durian (Durio zibethinus)) says the researchers found differences between the fruit parts of the Durian compared to non-fruit parts (such as leaf). These differences in regulation was mostly associated with sulfur, ripening, and flavor related pathways. This goes in line with what I found about the UDP-Glycosyltransferase superfamily protein. 
+
+
+
 **Questions**
 - If your expression results differ from those in the published article, why could it be?
+I have written about the differences and similarities. The fact that there is differences between my and the article's results is expected. We have not used the same softwares and not the same settings and options. They are probably also more experienced in the field than I am so of course experience has to be taken into account.
 
 - How do the different samples and replicates cluster together?
 This can be seen in the PCA-plot above. 
+
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
+would you tackle that problem?
+One of the proteins I have BLASTed was called "hypothetical protein". This is a protein who has not been experimentally proved that it is expressed in vivo but who's existence has been predicted.   
 
 - What effect and implications has the p-value selection in the expression results?
 The p-value has to do with statistical significance. It is the probability of obtaining a result at least as extreme as the result that you actually obtained. It is important to have p-value or other statistical measures in mind before drawing biological conclusions. 
