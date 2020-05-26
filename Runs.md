@@ -1,4 +1,4 @@
-**I have chosen to work with scaffold 6. **
+**I have chosen to work with scaffold 6.**
 
 **Bellow I have written about every analysis I have done, its input and output, some information about the software and some comments. I have also answered the questions that were relevant. Some general questions were the same for different softwares so if the answer was the same they have only been answered once.** 
 
