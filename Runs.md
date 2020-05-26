@@ -374,7 +374,7 @@ DeSeq2 is an R package. Its purpose is to estimate variance-mean dependence in c
 **Comments and results**
 When 
 
-## Aril vs aril
+### Aril vs aril
 I wanted to compare aril 1, 2 and 3 in both the cultivars but since the count file from SRR6040095 (aril 1) was totally empty I could not use this. Therefore I also chose to remove the aril 1 from the Monthong. I chose to compare the different cultivars to be able make some comparisons to the article and also because the goal of this project was to learn more the Durian fruit I and I thought that analyzing the aril would be the most interesting.
 
 If I would do this again I would try to include SRR6156069 as well to see if these results were better. 
@@ -418,7 +418,7 @@ What is fascinating is that all (even though there were only 4) genes that were 
 
 All these genes seems to come from the article that I was supposed to remake. This is not surprising since I the raw data I used came from the article. 
 
-## Aril vs. leaf
+### Aril vs. leaf
 I also chose to do one more differential expression analysis. The second time between the aril (SRR6040094 and SRR6040097) and the leaf (SRR6040092) within the Musang King cultivar. I was hoping to find genes that were unique for the aril and maybe gave the fruit its distinctive character. For example, I thought, a gene that is a part of generating a very strong smell would be upregulated in the aril but not in the leaf. 
 
 Overall this analysis gave much more interesting results. The reason for this could be that I did not use aril 1 in the comparison between the two cultivars and that the analysis would have been better with one more replicate. Though, I only used one replicate for the leaf (since there were not any else). It could also be that there actually is bigger differences between the aril and the leaf than between the arils of the different cultivars. That is actually what I would have expected. Since a leaf of the fruit is quite different from its aril. There are different shapes, different colors, different structures, they taste and smell different. So i is very likely that there are differences between the aril and the leaf, just as my analysis tells me. 
