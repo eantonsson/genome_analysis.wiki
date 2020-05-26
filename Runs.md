@@ -18,9 +18,11 @@ Further analysis of the quality of this run and some interesting results from it
 **Questions**
 - What information can you get from the plots and reports given by the assembler (if
 you get any)?
+
 Canu gives a report as an output, this report includes information about the trimming and correction steps, for example number of reads that were deleted versus kept. The software also outputs different files containing reads and contigs after the different stages in the run. You also receive graphs with for example positions of unitigs. 
 
 - What intermediate steps generate informative output about the assembly?
+
 Correction, trimming and untigging are the main steps that generate output in Canu. 
 
 - How many contigs do you expect? How many do you obtain?
